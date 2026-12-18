@@ -15,12 +15,12 @@
     {
       "name": "openai",
       "path": "providers/openai.json",
-      "sha256": "6dbcd29890f5b4a3f334fa71abd9ee32cfbba6c4d86a509a1c3ed2aa2fea5b42"
+      "sha256": "dcac2fdf634f49072f8c3a2aed8f807519aa5ce7e5be26dd2d6b8696d52fb231"
     },
     {
       "name": "codex",
       "path": "providers/codex.json",
-      "sha256": "c9ca4e8a1ad628ca58960fd7107aecd12476fe84f7640c50b395268d5ad35181"
+      "sha256": "8bf055035c2893379a7609ad3a78dd784b4ddf23b437802e6392225c263ee84c"
     },
     {
       "name": "copilot",
@@ -35,7 +35,7 @@
     {
       "name": "zai",
       "path": "providers/zai.json",
-      "sha256": "4421b312be6dd7ef289c495a4b41796808a755b19dd79e2b5a58da658cce6ddd"
+      "sha256": "07344f62e7cd5ad0224067975157b2a130a6d565104f7b00b9fbc5dd81fa8bf9"
     },
     {
       "name": "minimax",
@@ -55,7 +55,7 @@
     {
       "name": "openrouter",
       "path": "providers/openrouter.json",
-      "sha256": "1457ad4605c5065b2df45008a19c0532ce761ca6c4c65d47743a6bee7727a6b5"
+      "sha256": "c5a4cc7d71790f28f40c6e4a86f2b6ee8f5975e50c0f739a23fe2a14b37029c2"
     },
     {
       "name": "umans",
@@ -65,7 +65,7 @@
     {
       "name": "neuralwatt",
       "path": "providers/neuralwatt.json",
-      "sha256": "d9c6b6a7f7e7966598ab6d9797e0b14a2b8771c61a657bdda0cee3fd942f64f9"
+      "sha256": "bbc0bbb536192c392a4c8ab4cfd1fd6503f67f683e490467d7448dc60a9c13bc"
     },
     {
       "name": "kimicode",
@@ -80,7 +80,7 @@
     {
       "name": "ocgo-c",
       "path": "providers/ocgo-c.json",
-      "sha256": "8be831954d36baa4c4ae6a301c56a53afa7c0bb3e98a2d9e53aa56e19df9e45b"
+      "sha256": "ffe79f269ab05b5140293d24e57551ad19ecc06b1cfa28f555e537d2e10bf028"
     },
     {
       "name": "qwencloud",
@@ -95,12 +95,12 @@
     {
       "name": "fireworks",
       "path": "providers/fireworks.json",
-      "sha256": "90f063f3b828c194f4053c5c7dbabfa3c899a66da877e20fce98bfc1b2be06d7"
+      "sha256": "d1157ad5b8f4e97130d3283cd468377ca7654050d8f5c1aee94869d48c656349"
     },
     {
       "name": "ollama-cloud",
       "path": "providers/ollama-cloud.json",
-      "sha256": "633b398a2057b2428fa275dad5f441b65b72ece1c34a5904fb1d323b667e8ba4"
+      "sha256": "fe84e8d97a00e32f795f3eb6d9eccebb1d5b58190cd15b0b6bafab63593e3fdc"
     }
   ]
 }

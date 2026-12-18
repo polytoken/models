@@ -34,7 +34,14 @@
         "supports_vision": true,
         "forced_tool_choice_supported": true,
         "max_tool_batch_size": 8,
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "evidence": [
+          {
+            "url": "https://docs.z.ai/guides/llm/glm-5.4",
+            "retrieved": "2026-12-18",
+            "note": "Image, video, text, and file input, a 1M context, and function calling are listed for this model"
+          }
+        ]
       },
       {
         "id": "glm-5.3",
@@ -139,6 +146,11 @@
     {
       "url": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
       "note": "Image input on GLM-5.3-Flash"
+    },
+    {
+      "url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "retrieved": "2026-12-18",
+      "note": "The GLM-5.4 model page lists image, video, text, and file input, a 1M context, and function calling"
     }
   ]
 }

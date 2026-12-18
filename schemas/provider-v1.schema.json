@@ -299,15 +299,6 @@
           "description": "Whether Polytoken recovers this model from repeated unusable\nresponses.",
           "type": "boolean"
         },
-        "cache_warming_interval_secs": {
-          "description": "How often Polytoken refreshes this model's prompt cache while a\nsession waits, in seconds. Omit it to leave the cache alone. Your\n`daemon.cache_warming` setting still decides whether any refresh runs.",
-          "type": [
-            "integer",
-            "null"
-          ],
-          "format": "uint32",
-          "minimum": 0
-        },
         "evidence": {
           "description": "Sources that document this model's behavior, each with the date the\nsource was last checked.",
           "type": "array",

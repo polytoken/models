@@ -240,6 +240,11 @@
     {
       "url": "https://models.dev/providers/opencode-go/",
       "note": "Model list"
+    },
+    {
+      "url": "https://opencode.ai/docs/console/models/",
+      "retrieved": "2026-12-18",
+      "note": "Every text model also works through the other documented request APIs, translated by the OpenCode Console"
     }
   ]
 }
