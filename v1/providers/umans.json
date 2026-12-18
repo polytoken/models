@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "umans",
+  "display_name": "Umans",
+  "implementation": "umans_messages",
+  "url": "https://api.code.umans.ai",
+  "auth": {
+    "type": "static_key",
+    "env_var": "UMANS_API_KEY",
+    "format": "anthropic_x_api_key"
+  },
+  "model_source": {
+    "type": "upstream"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "name": "kimicode",
+  "display_name": "Kimi Code Plan",
+  "implementation": "kimi_code_messages",
+  "url": "https://api.kimi.ai/coding",
+  "auth": {
+    "type": "kimi_code_device"
+  },
+  "model_source": {
+    "type": "curated",
+    "models": [
+      {
+        "id": "kimi-for-coding",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "thinking",
+          "can_disable": false
+        },
+        "max_tokens": 8192,
+        "context_window": 262144,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "kimi-for-coding-highspeed",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "thinking",
+          "can_disable": false
+        },
+        "max_tokens": 8192,
+        "context_window": 262144,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "k3",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "kimi_k3",
+          "display_name": "Kimi K3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 8192,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "k3.1-pro",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "kimi_k3",
+          "display_name": "Kimi K3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 8192,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "k3.1-pro-highspeed",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "kimi_k3",
+          "display_name": "Kimi K3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 8192,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "url": "https://www.kimi.com/code/docs/en/kimi-code-cli/configuration/config-files.html",
+      "note": "Anthropic Messages endpoint for the Kimi Code Plan"
+    },
+    {
+      "url": "https://www.kimi.com/help/kimi-code/membership-guide",
+      "retrieved": "2026-11-01",
+      "note": "International endpoint"
+    }
+  ]
+}

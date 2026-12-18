@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "name": "deepseek",
+  "display_name": "DeepSeek",
+  "implementation": "deepseek_messages",
+  "url": "https://api.deepseek.com/anthropic",
+  "auth": {
+    "type": "static_key",
+    "env_var": "DEEPSEEK_API_KEY",
+    "format": "bearer_token",
+    "key_url": "https://platform.deepseek.com/api_keys"
+  },
+  "model_source": {
+    "type": "curated",
+    "models": [
+      {
+        "id": "deepseek-v4-pro",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "deepseek_v4_pro",
+          "display_name": "DeepSeek V4 Pro",
+          "levels": [
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 384000,
+        "context_window": 1000000,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "deepseek-v4-flash",
+        "class": "mini",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "deepseek_v4_flash",
+          "display_name": "DeepSeek V4 Flash",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 384000,
+        "context_window": 1000000,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "deepseek-flash",
+        "class": "mini",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "deepseek_v4_1_flash",
+          "display_name": "DeepSeek V4.1 Flash",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 384000,
+        "context_window": 1000000,
+        "supports_vision": true,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "compaction_strategy": "local"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "url": "https://api-docs.deepseek.com/guides/anthropic_api",
+      "retrieved": "2026-07-31",
+      "note": "Anthropic-compatible base URL and model IDs"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/guides/thinking_mode",
+      "retrieved": "2026-09-10",
+      "note": "Thinking effort levels and the Flash and Pro effort mapping"
+    }
+  ]
+}

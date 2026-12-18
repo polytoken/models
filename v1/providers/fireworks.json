@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "name": "fireworks",
+  "display_name": "Fireworks",
+  "implementation": "fireworks_messages",
+  "url": "https://api.fireworks.ai/inference",
+  "auth": {
+    "type": "static_key",
+    "env_var": "FIREWORKS_API_KEY",
+    "format": "bearer_token",
+    "key_url": "https://fireworks.ai/account/api-keys"
+  },
+  "model_source": {
+    "type": "curated",
+    "models": [
+      {
+        "id": "accounts/fireworks/models/deepseek-v3p1",
+        "alias": "deepseek-v3p1",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "fireworks_deepseek_v3p1",
+          "display_name": "Fireworks DeepSeek V3.1",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 8192,
+        "context_window": 163840,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "accounts/fireworks/models/deepseek-v3p2",
+        "alias": "deepseek-v3p2",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "fireworks_deepseek_v3p2",
+          "display_name": "Fireworks DeepSeek V3.2",
+          "levels": [
+            "high"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 8192,
+        "context_window": 163840,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "accounts/fireworks/models/kimi-k2p5",
+        "alias": "kimi-k2p5",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "fireworks_kimi_k2p5",
+          "display_name": "Fireworks Kimi K2.5",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 8192,
+        "context_window": 262144,
+        "supports_vision": true,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "accounts/fireworks/models/kimi-k2p6",
+        "alias": "kimi-k2p6",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "fireworks_kimi_k2p6",
+          "display_name": "Fireworks Kimi K2.6",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 8192,
+        "context_window": 262144,
+        "supports_vision": true,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "accounts/fireworks/models/kimi-k2-instruct-0905",
+        "alias": "kimi-k2-instruct-0905",
+        "class": "mini",
+        "variant": "claude",
+        "reasoning": {
+          "type": "no_reasoning"
+        },
+        "max_tokens": 8192,
+        "context_window": 262144,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "accounts/fireworks/models/glm-5p2",
+        "alias": "glm-5p2",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "fireworks_glm_5p2",
+          "display_name": "Fireworks GLM 5.2",
+          "levels": [
+            "high"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 8192,
+        "context_window": 1064960,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "accounts/fireworks/models/deepseek-v4-pro",
+        "alias": "deepseek-v4-pro",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "fireworks_deepseek_v4_pro",
+          "display_name": "Fireworks DeepSeek V4 Pro",
+          "levels": [
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 8192,
+        "context_window": 1048576,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "accounts/fireworks/models/deepseek-v4-flash",
+        "alias": "deepseek-v4-flash",
+        "class": "mini",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "fireworks_deepseek_v4_flash",
+          "display_name": "Fireworks DeepSeek V4 Flash",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 8192,
+        "context_window": 1048576,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "accounts/fireworks/models/glm-5p3",
+        "alias": "glm-5p3",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "fireworks_glm_5p3",
+          "display_name": "Fireworks GLM 5.3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 8192,
+        "context_window": 1048576,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "accounts/fireworks/models/glm-5p3-flash",
+        "alias": "glm-5p3-flash",
+        "class": "mini",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "fireworks_glm_5p3_flash",
+          "display_name": "Fireworks GLM 5.3 Flash",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 8192,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "accounts/fireworks/models/kimi-k3",
+        "alias": "kimi-k3",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "fireworks_kimi_k3",
+          "display_name": "Fireworks Kimi K3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 8192,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "url": "https://docs.fireworks.ai/tools-sdks/anthropic-compatibility",
+      "note": "Anthropic Messages API with bearer auth"
+    },
+    {
+      "url": "https://docs.fireworks.ai/api-reference/post-chatcompletions",
+      "note": "Resource IDs and deployment availability"
+    }
+  ]
+}

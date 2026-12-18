@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "name": "ollama-cloud",
+  "display_name": "Ollama Cloud",
+  "implementation": "ollama_messages",
+  "url": "https://ollama.com",
+  "auth": {
+    "type": "static_key",
+    "env_var": "OLLAMA_API_KEY",
+    "format": "bearer_token",
+    "key_url": "https://ollama.com/settings/keys"
+  },
+  "model_source": {
+    "type": "curated",
+    "models": [
+      {
+        "id": "deepseek-v4-flash:0731",
+        "class": "mini",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "deepseek_v4_flash",
+          "display_name": "DeepSeek V4 Flash",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 384000,
+        "context_window": 1000000,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "glm-5.1",
+        "class": "full",
+        "variant": "other",
+        "reasoning": {
+          "type": "thinking",
+          "can_disable": true
+        },
+        "max_tokens": 128000,
+        "context_window": 198000,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "deepseek-v4.1-flash",
+        "class": "mini",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "deepseek_v4_1_flash",
+          "display_name": "DeepSeek V4.1 Flash",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 384000,
+        "context_window": 1000000,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "glm-5.2",
+        "class": "full",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "zai_glm_5_2",
+          "display_name": "Z.ai GLM-5.2",
+          "levels": [
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 131072,
+        "context_window": 976000,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "glm-5.3",
+        "class": "full",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "zai_glm_5_3",
+          "display_name": "Z.ai GLM-5.3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 131072,
+        "context_window": 1000000,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "glm-5.3-flash",
+        "class": "mini",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "zai_glm_5_3",
+          "display_name": "Z.ai GLM-5.3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 131072,
+        "context_window": 1000000,
+        "supports_vision": true,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "kimi-k2.7-code",
+        "class": "full",
+        "variant": "other",
+        "reasoning": {
+          "type": "thinking",
+          "can_disable": false
+        },
+        "max_tokens": 32768,
+        "context_window": 262144,
+        "supports_vision": true,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "kimi-k3",
+        "class": "full",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "kimi_k3",
+          "display_name": "Kimi K3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 131072,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "nemotron-3-ultra",
+        "class": "mini",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "nvidia_nemotron_3_ultra",
+          "display_name": "Nemotron 3 Ultra",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 131072,
+        "context_window": 262144,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "nemotron-3-super",
+        "class": "mini",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "nvidia_nemotron_3_family",
+          "display_name": "Nemotron 3",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 32768,
+        "context_window": 262144,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "nemotron-3-nano:30b",
+        "class": "mini",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "nvidia_nemotron_3_family",
+          "display_name": "Nemotron 3",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 128000,
+        "context_window": 1048576,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "nano"
+        ],
+        "compaction_strategy": "local"
+      }
+    ]
+  }
+}

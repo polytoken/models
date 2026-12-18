@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "name": "google-ai",
+  "display_name": "Google AI Studio",
+  "implementation": "google_ai_chat_completions",
+  "url": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "auth": {
+    "type": "static_key",
+    "env_var": "GEMINI_API_KEY",
+    "format": "bearer_token",
+    "key_url": "https://aistudio.google.com/app/apikey"
+  },
+  "model_source": {
+    "type": "curated",
+    "models": [
+      {
+        "id": "gemini-4-argon",
+        "class": "full",
+        "variant": "gemini",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "gemini_4_argon",
+          "display_name": "Gemini 4 Argon",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "medium",
+          "can_disable": false
+        },
+        "max_tokens": 32768,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "gemini-3.1-pro-preview",
+        "class": "full",
+        "variant": "gemini",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "gemini_3_1_pro",
+          "display_name": "Gemini 3.1 Pro",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "medium",
+          "can_disable": false
+        },
+        "max_tokens": 65536,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "gemini-2.5-pro",
+        "class": "full",
+        "variant": "gemini",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "gemini_2_5_pro",
+          "display_name": "Gemini 2.5 Pro",
+          "levels": [
+            "minimal",
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "medium",
+          "can_disable": false
+        },
+        "max_tokens": 65536,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "gemini-pro-latest",
+        "class": "full",
+        "variant": "gemini",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "gemini_pro_latest",
+          "display_name": "Gemini Pro Latest",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "medium",
+          "can_disable": false
+        },
+        "max_tokens": 65536,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "gemini-3.8-flash",
+        "class": "mini",
+        "variant": "gemini",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "gemini_3_8_flash",
+          "display_name": "Gemini 3.8 Flash",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "medium",
+          "can_disable": false
+        },
+        "max_tokens": 65536,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "gemini-flash-latest",
+        "class": "mini",
+        "variant": "gemini",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "gemini_flash_latest",
+          "display_name": "Gemini Flash Latest",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "medium",
+          "can_disable": false
+        },
+        "max_tokens": 65536,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "gemini-3.5-flash",
+        "class": "mini",
+        "variant": "gemini",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "gemini_3_5_flash",
+          "display_name": "Gemini 3.5 Flash",
+          "levels": [
+            "minimal",
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "medium",
+          "can_disable": false
+        },
+        "max_tokens": 65536,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "gemini-3.6-flash",
+        "class": "mini",
+        "variant": "gemini",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "gemini_3_6_flash",
+          "display_name": "Gemini 3.6 Flash",
+          "levels": [
+            "minimal",
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "medium",
+          "can_disable": false
+        },
+        "max_tokens": 65536,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "gemini-3-flash-preview",
+        "class": "mini",
+        "variant": "gemini",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "gemini_3_flash_preview",
+          "display_name": "Gemini 3 Flash Preview",
+          "levels": [
+            "low",
+            "high"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 65536,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "gemini-3.1-flash-lite",
+        "class": "nano",
+        "variant": "gemini",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "gemini_3_1_flash_lite",
+          "display_name": "Gemini 3.1 Flash Lite",
+          "levels": [
+            "minimal",
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "minimal",
+          "can_disable": false
+        },
+        "max_tokens": 65536,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/openai",
+      "retrieved": "2026-05-24",
+      "note": "OpenAI-compatible chat completions endpoint with bearer auth"
+    },
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/models/gemini",
+      "retrieved": "2026-05-24",
+      "note": "Gemini model context windows and reasoning effort"
+    }
+  ]
+}

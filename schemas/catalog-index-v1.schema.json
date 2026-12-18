@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CatalogIndexV1",
+  "description": "The directory of official providers. It lists each provider document by\nname, path, and digest. The directory feeds the provider picker and the\nmigration of older configurations. A configured provider keeps working\nwhen the directory no longer lists it.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "description": "Directory format version. This format is version `1`.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "revision": {
+      "description": "Revision of the directory. Each published change raises it by one or\nmore. It never goes down.",
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    },
+    "providers": {
+      "description": "Provider documents, in the order the picker shows them.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CatalogPointerV1"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "revision",
+    "providers"
+  ],
+  "$defs": {
+    "CatalogPointerV1": {
+      "description": "One provider document in the directory.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "Provider name. It matches the document's `name`.",
+          "$ref": "#/$defs/ProviderIdV1"
+        },
+        "path": {
+          "description": "Location of the document, relative to the directory: always\n`providers/<name>.json`.",
+          "type": "string"
+        },
+        "sha256": {
+          "description": "SHA-256 digest of the exact document bytes, as 64 lowercase hex\ndigits. It lets a reader confirm it holds the published document.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "path",
+        "sha256"
+      ]
+    },
+    "ProviderIdV1": {
+      "description": "Stable identifier of a provider. Providers keep their name across data\nrevisions; a retired name is never reused for a different provider.",
+      "type": "string"
+    }
+  }
+}

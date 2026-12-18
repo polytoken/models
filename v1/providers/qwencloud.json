@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "name": "qwencloud",
+  "display_name": "QwenCloud/Alibaba Token Plan",
+  "implementation": "qwen_cloud_chat_completions",
+  "url": "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+  "auth": {
+    "type": "static_key",
+    "env_var": "QWENCLOUD_API_KEY",
+    "format": "bearer_token",
+    "key_url": "https://www.qwencloud.com/"
+  },
+  "model_source": {
+    "type": "curated",
+    "models": [
+      {
+        "id": "qwen3.8-max",
+        "class": "full",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "qwen_3_8_max",
+          "display_name": "Qwen 3.8 Max",
+          "levels": [
+            "low",
+            "medium",
+            "xhigh"
+          ],
+          "default_level": "xhigh",
+          "can_disable": true
+        },
+        "max_tokens": 131072,
+        "context_window": 983616,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "qwen3.7-max",
+        "class": "full",
+        "variant": "other",
+        "reasoning": {
+          "type": "thinking",
+          "can_disable": true
+        },
+        "max_tokens": 65536,
+        "context_window": 1000000,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "qwen3.7-plus",
+        "class": "full",
+        "variant": "other",
+        "reasoning": {
+          "type": "thinking",
+          "can_disable": true
+        },
+        "max_tokens": 65536,
+        "context_window": 1000000,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "qwen3.6-flash",
+        "class": "mini",
+        "variant": "other",
+        "reasoning": {
+          "type": "thinking",
+          "can_disable": true
+        },
+        "max_tokens": 65536,
+        "context_window": 1000000,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "glm-5.3",
+        "class": "full",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "zai_glm_5_3",
+          "display_name": "Z.ai GLM-5.3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 131072,
+        "context_window": 1000000,
+        "supports_vision": false,
+        "forced_tool_choice_supported": false,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "glm-5.2",
+        "class": "full",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "glm_5_qc",
+          "display_name": "GLM 5 (QwenCloud)",
+          "levels": [
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 16384,
+        "context_window": 1000000,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "deepseek-v4-pro",
+        "class": "full",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "deepseek_v4_qc",
+          "display_name": "DeepSeek V4 (QwenCloud)",
+          "levels": [
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 131072,
+        "context_window": 1000000,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "deepseek-v4-flash-0731",
+        "class": "mini",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "deepseek_v4_qc",
+          "display_name": "DeepSeek V4 (QwenCloud)",
+          "levels": [
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 131072,
+        "context_window": 1000000,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "qwen3.8-flash",
+        "class": "mini",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "qwen_3_8_flash",
+          "display_name": "Qwen 3.8 Flash",
+          "levels": [
+            "low",
+            "medium",
+            "xhigh"
+          ],
+          "default_level": "xhigh",
+          "can_disable": true
+        },
+        "max_tokens": 131072,
+        "context_window": 1000000,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "deepseek-v4.1-flash",
+        "class": "mini",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "deepseek_v4_1_qc",
+          "display_name": "DeepSeek V4.1 Flash (QwenCloud)",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 393216,
+        "context_window": 1000000,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "deepseek-v4.1-flash-1017",
+        "class": "mini",
+        "variant": "other",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "deepseek_v4_1_qc",
+          "display_name": "DeepSeek V4.1 Flash (QwenCloud)",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 393216,
+        "context_window": 1000000,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "compaction_strategy": "local"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/developer-reference/compatible-mode",
+      "note": "OpenAI-compatible endpoint with bearer-token authentication"
+    }
+  ]
+}

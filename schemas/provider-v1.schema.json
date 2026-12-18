@@ -1,0 +1,526 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProviderFileV1",
+  "description": "One provider document. A document never carries secrets, executable\nexpressions, extra request headers, or model prompts.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "description": "Document format version. This format is version `1`.",
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0
+    },
+    "name": {
+      "description": "Stable provider name. Lowercase letters, digits, `_` and `-`.",
+      "$ref": "#/$defs/ProviderIdV1"
+    },
+    "display_name": {
+      "description": "Name shown in the provider picker, such as `Anthropic`.",
+      "type": "string"
+    },
+    "implementation": {
+      "description": "Key of the request dialect the provider speaks, such as\n`anthropic_messages` or `openai_chat_completions`.",
+      "$ref": "#/$defs/ImplementationKeyV1"
+    },
+    "url": {
+      "description": "Base URL Polytoken sends requests to. Omit it only for providers that\nsign in on this machine instead of calling an endpoint.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "auth": {
+      "description": "Sign-in method the provider expects. The document suggests the method\nonly; the API key or login always comes from your own configuration.",
+      "$ref": "#/$defs/ProviderAuthV1"
+    },
+    "model_source": {
+      "description": "Where the provider's models come from.",
+      "$ref": "#/$defs/ModelSourceV1"
+    },
+    "hello_world_override": {
+      "description": "Replaces the short confirmation message Polytoken sends when it checks\nthat a provider accepts requests.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HelloWorldOverrideV1"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "description": "Sources that document the provider's endpoint, sign-in method, and\nmodel behavior, each with the date the source was last checked.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/EvidenceV1"
+      }
+    },
+    "extensions": {
+      "description": "Additional information that newer tools may read. Polytoken ignores\neverything in this object.",
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "display_name",
+    "implementation",
+    "auth",
+    "model_source"
+  ],
+  "$defs": {
+    "ProviderIdV1": {
+      "description": "Stable identifier of a provider. Providers keep their name across data\nrevisions; a retired name is never reused for a different provider.",
+      "type": "string"
+    },
+    "ImplementationKeyV1": {
+      "description": "Key of the compiled implementation that serves a provider. Polytoken\nupgrades add keys; a document that names a key this version does not know\nstays well-formed and unusable until Polytoken is upgraded.",
+      "type": "string"
+    },
+    "ProviderAuthV1": {
+      "description": "Sign-in method a provider expects.",
+      "oneOf": [
+        {
+          "description": "An API key sent with every request.",
+          "type": "object",
+          "properties": {
+            "env_var": {
+              "description": "Name of the environment variable that usually holds the key, such as\n`ANTHROPIC_API_KEY`. Polytoken shows it as a hint when you set up the\nprovider; the document never contains the key itself.",
+              "type": "string"
+            },
+            "format": {
+              "description": "Header the provider expects the key in.",
+              "$ref": "#/$defs/AuthFormat"
+            },
+            "key_url": {
+              "description": "Page where you create a key.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "type": {
+              "type": "string",
+              "const": "static_key"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "env_var",
+            "format"
+          ]
+        },
+        {
+          "description": "The OpenAI Codex device sign-in.",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "codex_device"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "The Kimi Code device sign-in.",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "kimi_code_device"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "The GitHub Copilot command-line sign-in on this machine.",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "copilot_cli_login"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        }
+      ]
+    },
+    "AuthFormat": {
+      "description": "Auth-header scheme a provider uses.",
+      "oneOf": [
+        {
+          "description": "`Authorization: Bearer <key>` header, for OpenAI-compatible APIs.",
+          "type": "string",
+          "const": "bearer_token"
+        },
+        {
+          "description": "`x-api-key: <key>` header, for Anthropic native APIs.",
+          "type": "string",
+          "const": "anthropic_x_api_key"
+        },
+        {
+          "description": "`api-key: <key>` header, for Azure OpenAI.",
+          "type": "string",
+          "const": "azure_api_key"
+        }
+      ]
+    },
+    "ModelSourceV1": {
+      "description": "Where a provider's models come from.",
+      "oneOf": [
+        {
+          "description": "The document lists the provider's models in the order the picker shows\nthem.",
+          "type": "object",
+          "properties": {
+            "models": {
+              "description": "Models the provider offers, in display order. At least one.",
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ProviderModelV1"
+              }
+            },
+            "type": {
+              "type": "string",
+              "const": "curated"
+            }
+          },
+          "required": [
+            "type",
+            "models"
+          ]
+        },
+        {
+          "description": "The provider lists its own models, and Polytoken asks it for the list\nat run time. Available for request dialects that support listing.",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "upstream"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        }
+      ]
+    },
+    "ProviderModelV1": {
+      "description": "One model a provider offers.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "Model ID the provider's API expects, sent exactly as written. It may\ncontain slashes.",
+          "type": "string"
+        },
+        "alias": {
+          "description": "Name that follows the provider in a model selector, such as the\n`gpt-5.6-sol-1m` in `openai/gpt-5.6-sol-1m`. Omit it to use the model\nID. Two models that share an ID need different names. A model ID that\ncontains a slash needs a name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "class": {
+          "description": "Size class that decides which default role the model fits: the main\nconversation model, a small fast model, or the smallest model.",
+          "$ref": "#/$defs/ModelClass"
+        },
+        "variant": {
+          "description": "Model family the request shape follows: `claude`, `openai`, `gemini`,\nor `other`.",
+          "$ref": "#/$defs/ModelVariantV1"
+        },
+        "reasoning": {
+          "description": "How the model's reasoning is controlled.",
+          "$ref": "#/$defs/ProviderReasoningV1"
+        },
+        "max_tokens": {
+          "description": "Largest response the model can produce, in tokens.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "context_window": {
+          "description": "Total size of the model's context window, in tokens.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "supports_vision": {
+          "description": "Whether the model accepts images.",
+          "type": "boolean"
+        },
+        "forced_tool_choice_supported": {
+          "description": "Whether the model accepts a request that requires one named tool.",
+          "type": "boolean"
+        },
+        "max_tool_batch_size": {
+          "description": "Largest number of tool definitions sent in one request.",
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "extra_default_classes": {
+          "description": "Further size classes the model fits, beyond `class`, when Polytoken\npicks default models.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ModelClass"
+          }
+        },
+        "request_options": {
+          "description": "Request options the model accepts in a selector, such as\n`service_tier`.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ProviderRequestOptionV1"
+          }
+        },
+        "recommend_autonomous_mode": {
+          "description": "Whether Polytoken recommends autonomous permissions for this model.",
+          "type": "boolean"
+        },
+        "compaction_strategy": {
+          "description": "`native` lets the provider compact the conversation itself where\nPolytoken has verified the model supports it; `local` compacts with a\ntext summary.",
+          "$ref": "#/$defs/CompactionStrategyV1",
+          "default": "local"
+        },
+        "flaky_model_containment": {
+          "description": "Whether Polytoken recovers this model from repeated unusable\nresponses.",
+          "type": "boolean"
+        },
+        "cache_warming_interval_secs": {
+          "description": "How often Polytoken refreshes this model's prompt cache while a\nsession waits, in seconds. Omit it to leave the cache alone. Your\n`daemon.cache_warming` setting still decides whether any refresh runs.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
+        },
+        "evidence": {
+          "description": "Sources that document this model's behavior, each with the date the\nsource was last checked.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceV1"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "class",
+        "variant",
+        "reasoning",
+        "supports_vision",
+        "forced_tool_choice_supported",
+        "max_tool_batch_size"
+      ]
+    },
+    "ModelClass": {
+      "description": "Size class a model belongs to: `full`, `mini`, or `nano`.",
+      "type": "string",
+      "enum": [
+        "full",
+        "mini",
+        "nano"
+      ]
+    },
+    "ModelVariantV1": {
+      "description": "Model family the request shape follows.",
+      "type": "string",
+      "enum": [
+        "claude",
+        "openai",
+        "gemini",
+        "other"
+      ]
+    },
+    "ProviderReasoningV1": {
+      "description": "How a model's reasoning is controlled.",
+      "oneOf": [
+        {
+          "description": "The model does not reason.",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "no_reasoning"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "description": "The model reasons at one of several named levels.",
+          "type": "object",
+          "properties": {
+            "effort_set": {
+              "description": "Name of the level family, such as `claude_opus_5_5`. Two models that\naccept the same levels share one name.",
+              "type": "string"
+            },
+            "display_name": {
+              "description": "Label shown above the levels in the effort picker, such as\n`Claude Opus 5.5`.",
+              "type": "string"
+            },
+            "levels": {
+              "description": "Levels the model accepts, in the order the provider lists them.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "default_level": {
+              "description": "Level used when a selector names none. One of `levels`.",
+              "type": "string"
+            },
+            "can_disable": {
+              "description": "Whether the model can turn reasoning off.",
+              "type": "boolean"
+            },
+            "type": {
+              "type": "string",
+              "const": "effort"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "effort_set",
+            "display_name",
+            "levels",
+            "default_level",
+            "can_disable"
+          ]
+        },
+        {
+          "description": "The model always reasons. It may or may not be able to stop.",
+          "type": "object",
+          "properties": {
+            "can_disable": {
+              "description": "Whether the model can turn reasoning off.",
+              "type": "boolean"
+            },
+            "type": {
+              "type": "string",
+              "const": "thinking"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "can_disable"
+          ]
+        }
+      ]
+    },
+    "ProviderRequestOptionV1": {
+      "description": "A request option a model accepts in a selector.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "description": "Option key, such as `service_tier`. Lowercase letters, digits and `_`.",
+          "type": "string"
+        },
+        "accepted_values": {
+          "description": "Values the option accepts. Leave empty for an option that is only on\nor off.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "value_aliases": {
+          "description": "Other spellings accepted for a value.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ValueAliasV1"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "key"
+      ]
+    },
+    "ValueAliasV1": {
+      "description": "Another spelling accepted for a request option value.",
+      "type": "object",
+      "properties": {
+        "alias": {
+          "description": "Spelling accepted in a selector.",
+          "type": "string"
+        },
+        "canonical": {
+          "description": "Value the alias stands for. One of the option's accepted values.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "alias",
+        "canonical"
+      ]
+    },
+    "CompactionStrategyV1": {
+      "description": "How a provider compacts a conversation.",
+      "type": "string",
+      "enum": [
+        "local",
+        "native"
+      ]
+    },
+    "EvidenceV1": {
+      "description": "A source that documents a provider or model.",
+      "type": "object",
+      "properties": {
+        "url": {
+          "description": "Address of the source page.",
+          "type": "string"
+        },
+        "retrieved": {
+          "description": "Day the source was last checked, as `YYYY-MM-DD`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "description": "What the source establishes.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "url"
+      ]
+    },
+    "HelloWorldOverrideV1": {
+      "description": "Replaces the short confirmation message sent when Polytoken checks a\nprovider.",
+      "type": "object",
+      "properties": {
+        "user_prompt": {
+          "description": "Message sent instead of the default check.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "user_prompt"
+      ]
+    }
+  }
+}

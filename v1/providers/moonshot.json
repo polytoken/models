@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "name": "moonshot",
+  "display_name": "Moonshot AI",
+  "implementation": "moonshot_chat_completions",
+  "url": "https://api.moonshot.ai/v1",
+  "auth": {
+    "type": "static_key",
+    "env_var": "MOONSHOT_API_KEY",
+    "format": "bearer_token",
+    "key_url": "https://platform.kimi.ai/"
+  },
+  "model_source": {
+    "type": "curated",
+    "models": [
+      {
+        "id": "kimi-k3",
+        "class": "full",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "kimi_k3",
+          "display_name": "Kimi K3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 8192,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "kimi-k3.1-pro",
+        "class": "full",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "kimi_k3",
+          "display_name": "Kimi K3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 8192,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "kimi-k3.1-pro-highspeed",
+        "class": "full",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "kimi_k3",
+          "display_name": "Kimi K3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 8192,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "kimi-k2.7-code",
+        "class": "full",
+        "variant": "openai",
+        "reasoning": {
+          "type": "thinking",
+          "can_disable": false
+        },
+        "max_tokens": 8192,
+        "context_window": 262144,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "kimi-k2.7-code-highspeed",
+        "class": "full",
+        "variant": "openai",
+        "reasoning": {
+          "type": "thinking",
+          "can_disable": false
+        },
+        "max_tokens": 8192,
+        "context_window": 262144,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "url": "https://platform.kimi.ai/docs/api/chat",
+      "note": "OpenAI-compatible chat completions endpoint"
+    },
+    {
+      "url": "https://platform.kimi.ai/docs/models",
+      "note": "Model list"
+    }
+  ]
+}

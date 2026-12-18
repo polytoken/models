@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "name": "mistral",
+  "display_name": "Mistral",
+  "implementation": "mistral_chat_completions",
+  "url": "https://api.mistral.ai/v1",
+  "auth": {
+    "type": "static_key",
+    "env_var": "MISTRAL_API_KEY",
+    "format": "bearer_token",
+    "key_url": "https://console.mistral.ai/api-keys"
+  },
+  "model_source": {
+    "type": "curated",
+    "models": [
+      {
+        "id": "mistral-large-latest",
+        "class": "full",
+        "variant": "openai",
+        "reasoning": {
+          "type": "no_reasoning"
+        },
+        "max_tokens": 8192,
+        "context_window": 262144,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "auto",
+              "standard_only"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "mistral-large-4-0",
+        "class": "full",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "mistral_large_4",
+          "display_name": "Mistral Large 4",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 8192,
+        "context_window": 1048576,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "auto",
+              "standard_only"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "mistral-medium-latest",
+        "class": "full",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "mistral_medium_3_5",
+          "display_name": "Mistral Medium 3.5",
+          "levels": [
+            "none",
+            "high"
+          ],
+          "default_level": "none",
+          "can_disable": true
+        },
+        "max_tokens": 8192,
+        "context_window": 262144,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "auto",
+              "standard_only"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "zai-glm-5-2",
+        "class": "full",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "mistral_zai_glm_5_2",
+          "display_name": "Z.ai GLM-5.2 (Mistral hosted)",
+          "levels": [
+            "none",
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 8192,
+        "context_window": 1048576,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "auto",
+              "standard_only"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "zai-glm-5-3",
+        "class": "full",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "zai_glm_5_3",
+          "display_name": "Z.ai GLM-5.3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 8192,
+        "context_window": 1048576,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "auto",
+              "standard_only"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "zai-glm-5-3-flash",
+        "class": "full",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "zai_glm_5_3",
+          "display_name": "Z.ai GLM-5.3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 128000,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "auto",
+              "standard_only"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "mistral-small-latest",
+        "class": "mini",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "mistral_small_4",
+          "display_name": "Mistral Small 4",
+          "levels": [
+            "none",
+            "high"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 8192,
+        "context_window": 262144,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "auto",
+              "standard_only"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "url": "https://docs.mistral.ai/api/endpoint/chat",
+      "note": "Chat completions endpoint with bearer auth"
+    },
+    {
+      "url": "https://docs.mistral.ai/inference/priority-tier",
+      "retrieved": "2026-10-31",
+      "note": "Priority tier selector; vision flags live-verified the same day"
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "name": "deepinfra",
+  "display_name": "DeepInfra",
+  "implementation": "deepinfra_chat_completions",
+  "url": "https://api.deepinfra.com/v1/openai",
+  "auth": {
+    "type": "static_key",
+    "env_var": "DEEPINFRA_API_KEY",
+    "format": "bearer_token",
+    "key_url": "https://deepinfra.com/dash/api_keys"
+  },
+  "model_source": {
+    "type": "curated",
+    "models": [
+      {
+        "id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+        "alias": "nemotron-3-ultra-550b-a55b",
+        "class": "mini",
+        "variant": "openai",
+        "reasoning": {
+          "type": "thinking",
+          "can_disable": false
+        },
+        "max_tokens": 131072,
+        "context_window": 1000000,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "default",
+              "priority",
+              "flex"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4-Pro",
+        "alias": "deepseek-v4-pro",
+        "class": "full",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "deepseek_v4_pro",
+          "display_name": "DeepSeek V4 Pro",
+          "levels": [
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 131072,
+        "context_window": 1048576,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "default",
+              "priority",
+              "flex"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "alias": "deepseek-v4-flash-0731",
+        "class": "mini",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "deepseek_v4_flash",
+          "display_name": "DeepSeek V4 Flash",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 131072,
+        "context_window": 1048576,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "default",
+              "priority",
+              "flex"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "alias": "deepseek-v4.1-flash",
+        "class": "mini",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "deepseek_v4_1_flash",
+          "display_name": "DeepSeek V4.1 Flash",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 131072,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "default",
+              "priority",
+              "flex"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "zai-org/GLM-5.2",
+        "alias": "glm-5.2",
+        "class": "full",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "zai_glm_5_2",
+          "display_name": "Z.ai GLM-5.2",
+          "levels": [
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 131072,
+        "context_window": 1048576,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "default",
+              "priority",
+              "flex"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "zai-org/GLM-5.3",
+        "alias": "glm-5.3",
+        "class": "full",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "zai_glm_5_3",
+          "display_name": "Z.ai GLM-5.3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 131072,
+        "context_window": 1048576,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "default",
+              "priority",
+              "flex"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "zai-org/GLM-5.3-Flash",
+        "alias": "glm-5.3-flash",
+        "class": "mini",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "zai_glm_5_3",
+          "display_name": "Z.ai GLM-5.3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 131072,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "default",
+              "priority",
+              "flex"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "alias": "deepseek-v4.1-flash-1017",
+        "class": "mini",
+        "variant": "openai",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "deepseek_v4_1_flash",
+          "display_name": "DeepSeek V4.1 Flash",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 1048576,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "default",
+              "priority",
+              "flex"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning",
+        "alias": "nemotron-3.5-lightning",
+        "class": "mini",
+        "variant": "openai",
+        "reasoning": {
+          "type": "thinking",
+          "can_disable": false
+        },
+        "max_tokens": 262144,
+        "context_window": 262144,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "default",
+              "priority",
+              "flex"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL",
+        "alias": "nemotron-3.5-super-vl",
+        "class": "full",
+        "variant": "openai",
+        "reasoning": {
+          "type": "thinking",
+          "can_disable": false
+        },
+        "max_tokens": 262144,
+        "context_window": 262144,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "request_options": [
+          {
+            "key": "service_tier",
+            "accepted_values": [
+              "default",
+              "priority",
+              "flex"
+            ]
+          }
+        ],
+        "compaction_strategy": "local"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "url": "https://docs.deepinfra.com/chat/reasoning",
+      "retrieved": "2026-11-05",
+      "note": "Reasoning effort guide; per-model IDs follow the /models endpoint"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "copilot",
+  "display_name": "GitHub Copilot",
+  "implementation": "copilot",
+  "auth": {
+    "type": "copilot_cli_login"
+  },
+  "model_source": {
+    "type": "upstream"
+  }
+}

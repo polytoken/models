@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "revision": 1,
+  "providers": [
+    {
+      "name": "anthropic",
+      "path": "providers/anthropic.json",
+      "sha256": "b66c92ae0eee6f928854327231e18f899001b8ce8bad4c6caa7d6c9284bf6aed"
+    },
+    {
+      "name": "deepinfra",
+      "path": "providers/deepinfra.json",
+      "sha256": "1c3511ccc93d38554c56464e9386d33be25f40f8309cffb545cf6748dcfd0980"
+    },
+    {
+      "name": "openai",
+      "path": "providers/openai.json",
+      "sha256": "6dbcd29890f5b4a3f334fa71abd9ee32cfbba6c4d86a509a1c3ed2aa2fea5b42"
+    },
+    {
+      "name": "codex",
+      "path": "providers/codex.json",
+      "sha256": "c9ca4e8a1ad628ca58960fd7107aecd12476fe84f7640c50b395268d5ad35181"
+    },
+    {
+      "name": "copilot",
+      "path": "providers/copilot.json",
+      "sha256": "3127f7fa2f4f20a964f5d0c96ffc9e4cd771777a11b7d88f474b3049d082839e"
+    },
+    {
+      "name": "xiaomi",
+      "path": "providers/xiaomi.json",
+      "sha256": "adb7bc8778b3ec6fd52c7a97acc4e60bee024247c6a1a92ee14a0ed5417dd84d"
+    },
+    {
+      "name": "zai",
+      "path": "providers/zai.json",
+      "sha256": "4421b312be6dd7ef289c495a4b41796808a755b19dd79e2b5a58da658cce6ddd"
+    },
+    {
+      "name": "minimax",
+      "path": "providers/minimax.json",
+      "sha256": "6c790aabf7203a15e44297f7e1f3ef467db220db0e53fd723c78a04b8db83ffd"
+    },
+    {
+      "name": "deepseek",
+      "path": "providers/deepseek.json",
+      "sha256": "6620d3847e7b3002a020ddd362809f4c4bd37dd42c113bb725067d13f1f1b83f"
+    },
+    {
+      "name": "google-ai",
+      "path": "providers/google-ai.json",
+      "sha256": "371dcc91a2b26910b787b106968deb6a5095615b949a5a5bdd1b5107a4d499f4"
+    },
+    {
+      "name": "openrouter",
+      "path": "providers/openrouter.json",
+      "sha256": "1457ad4605c5065b2df45008a19c0532ce761ca6c4c65d47743a6bee7727a6b5"
+    },
+    {
+      "name": "umans",
+      "path": "providers/umans.json",
+      "sha256": "e8ee938db91b9f58d298bd2b9962f660f102a661328f409a494e3fdf20684612"
+    },
+    {
+      "name": "neuralwatt",
+      "path": "providers/neuralwatt.json",
+      "sha256": "d9c6b6a7f7e7966598ab6d9797e0b14a2b8771c61a657bdda0cee3fd942f64f9"
+    },
+    {
+      "name": "kimicode",
+      "path": "providers/kimicode.json",
+      "sha256": "b1cffffcdc9c6fb854aeac17630124ff772342ada37d2e251eb082c4f70d012b"
+    },
+    {
+      "name": "moonshot",
+      "path": "providers/moonshot.json",
+      "sha256": "de727922bab79f260b599c7dfea0bde72d69907884c3d6d9b60fc253a54070d5"
+    },
+    {
+      "name": "ocgo-c",
+      "path": "providers/ocgo-c.json",
+      "sha256": "8be831954d36baa4c4ae6a301c56a53afa7c0bb3e98a2d9e53aa56e19df9e45b"
+    },
+    {
+      "name": "qwencloud",
+      "path": "providers/qwencloud.json",
+      "sha256": "e0dcb06a4f0aaa9d1ce3e2718b9ec5fa8485314cba8b0f0b4297c78778a3be82"
+    },
+    {
+      "name": "mistral",
+      "path": "providers/mistral.json",
+      "sha256": "da5430354c917198e444a65baacdb841124d9fd3247455086c3004a935ef4280"
+    },
+    {
+      "name": "fireworks",
+      "path": "providers/fireworks.json",
+      "sha256": "90f063f3b828c194f4053c5c7dbabfa3c899a66da877e20fce98bfc1b2be06d7"
+    },
+    {
+      "name": "ollama-cloud",
+      "path": "providers/ollama-cloud.json",
+      "sha256": "633b398a2057b2428fa275dad5f441b65b72ece1c34a5904fb1d323b667e8ba4"
+    }
+  ]
+}

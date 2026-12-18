@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "name": "zai",
+  "display_name": "Z.ai Coding Plan",
+  "implementation": "zai_messages",
+  "url": "https://api.z.ai/api/anthropic",
+  "auth": {
+    "type": "static_key",
+    "env_var": "ZAI_API_KEY",
+    "format": "bearer_token",
+    "key_url": "https://docs.z.ai/"
+  },
+  "model_source": {
+    "type": "curated",
+    "models": [
+      {
+        "id": "glm-5.4",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "zai_glm_5_4",
+          "display_name": "Z.ai GLM-5.4",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 131072,
+        "context_window": 1000000,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "glm-5.3",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "zai_glm_5_3",
+          "display_name": "Z.ai GLM-5.3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 131072,
+        "context_window": 1000000,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "glm-5.3-flash",
+        "class": "mini",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "zai_glm_5_3",
+          "display_name": "Z.ai GLM-5.3",
+          "levels": [
+            "low",
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 131072,
+        "context_window": 1000000,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "glm-5.2",
+        "class": "full",
+        "variant": "claude",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "zai_glm_5_2",
+          "display_name": "Z.ai GLM-5.2",
+          "levels": [
+            "high",
+            "max"
+          ],
+          "default_level": "high",
+          "can_disable": true
+        },
+        "max_tokens": 131072,
+        "context_window": 1000000,
+        "supports_vision": false,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "glm-5.3-flashx",
+        "class": "mini",
+        "variant": "claude",
+        "reasoning": {
+          "type": "thinking",
+          "can_disable": false
+        },
+        "max_tokens": 131072,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "extra_default_classes": [
+          "full"
+        ],
+        "compaction_strategy": "local"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "url": "https://docs.z.ai/devpack/overview",
+      "note": "Coding Plan roster served through the Anthropic-compatible API"
+    },
+    {
+      "url": "https://docs.z.ai/devpack/latest-model",
+      "note": "Current plan models"
+    },
+    {
+      "url": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+      "note": "Image input on GLM-5.3-Flash"
+    }
+  ]
+}
