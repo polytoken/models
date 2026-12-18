@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "revision": 1,
+  "revision": 2,
   "providers": [
     {
       "name": "anthropic",
       "path": "providers/anthropic.json",
-      "sha256": "0b95b6f64a26706bcc7bbfd6e605d7a9401c2d981fc77aa70fd64e30f8bcf93e"
+      "sha256": "d21dbf14e81177c6c48b96d1c51ed1446cabc98973305757403869a7ee5dfca3"
     },
     {
       "name": "deepinfra",
@@ -80,7 +80,7 @@
     {
       "name": "ocgo-c",
       "path": "providers/ocgo-c.json",
-      "sha256": "8d511edb5be83f461740bfb5d5a3c9471131b1ae4cee5bdbabffac9a551c485d"
+      "sha256": "d3bdbc2a3559b5d7622fcbc66383a954071faec8a6c24a04f06c6ba184c8bfee"
     },
     {
       "name": "qwencloud",

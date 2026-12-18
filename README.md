@@ -40,6 +40,17 @@ compact the conversation itself. Polytoken acts on it only for a provider that
 speaks the OpenAI Codex Responses dialect; every other provider keeps the
 setting without using it.
 
+A model's `behavior` object carries the request details its request dialect
+cannot infer from the model's other settings, so a new model ID needs no
+change to Polytoken. Each key is optional and applies only to the dialect it
+names. `anthropic_fast_mode` says how the model answers a fast request on
+Anthropic's own API: `supported`, `supported_without_beta`,
+`silently_standard`, or `unsupported`. `anthropic_thinking_binding: true`
+says the model accepts Anthropic's thinking-block binding control.
+`opencode_go_thinking` says how the OpenCode Go relay takes the `thinking`
+field: `standard`, `omit_when_forced`, or `always_omit`. A value a Polytoken
+version does not know makes the document fail to load for that provider.
+
 `schemas/provider-v1.schema.json` is the complete reference.
 
 ## Compatibility

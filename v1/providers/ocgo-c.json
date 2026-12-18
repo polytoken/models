@@ -33,7 +33,10 @@
         "supports_vision": false,
         "forced_tool_choice_supported": true,
         "max_tool_batch_size": 8,
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "behavior": {
+          "opencode_go_thinking": "omit_when_forced"
+        }
       },
       {
         "id": "glm-5.3",
@@ -56,7 +59,10 @@
         "supports_vision": false,
         "forced_tool_choice_supported": true,
         "max_tool_batch_size": 8,
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "behavior": {
+          "opencode_go_thinking": "omit_when_forced"
+        }
       },
       {
         "id": "glm-5.3-flash",
@@ -82,7 +88,10 @@
         "extra_default_classes": [
           "full"
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "behavior": {
+          "opencode_go_thinking": "always_omit"
+        }
       },
       {
         "id": "deepseek-v4-pro",

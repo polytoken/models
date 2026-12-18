@@ -307,6 +307,10 @@
           ],
           "format": "uint32",
           "minimum": 0
+        },
+        "behavior": {
+          "description": "Request-shaping facts a model needs beyond what its provider's implementation implies. Omit it for the implementation's defaults.",
+          "$ref": "#/$defs/ModelBehaviorV1"
         }
       },
       "required": [
@@ -497,6 +501,43 @@
       },
       "required": [
         "user_prompt"
+      ]
+    },
+    "ModelBehaviorV1": {
+      "description": "Request-shaping facts a model needs beyond what its provider's implementation implies. Omit it for the implementation's defaults.",
+      "type": "object",
+      "properties": {
+        "anthropic_fast_mode": {
+          "description": "Fast mode on Anthropic's first-party Messages API.",
+          "$ref": "#/$defs/AnthropicFastMode"
+        },
+        "anthropic_thinking_binding": {
+          "description": "Whether the model accepts Anthropic's thinking-block binding control.",
+          "type": "boolean"
+        },
+        "opencode_go_thinking": {
+          "description": "How the OpenCode Go relay takes the `thinking` field.",
+          "$ref": "#/$defs/OpencodeGoThinking"
+        }
+      }
+    },
+    "AnthropicFastMode": {
+      "description": "How a model relates to fast mode on Anthropic's first-party Messages API.",
+      "type": "string",
+      "enum": [
+        "unsupported",
+        "silently_standard",
+        "supported",
+        "supported_without_beta"
+      ]
+    },
+    "OpencodeGoThinking": {
+      "description": "How the OpenCode Go relay takes the `thinking` field.",
+      "type": "string",
+      "enum": [
+        "standard",
+        "omit_when_forced",
+        "always_omit"
       ]
     }
   }

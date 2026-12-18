@@ -36,7 +36,11 @@
         "supports_vision": true,
         "forced_tool_choice_supported": false,
         "max_tool_batch_size": 8,
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "behavior": {
+          "anthropic_fast_mode": "supported_without_beta",
+          "anthropic_thinking_binding": true
+        }
       },
       {
         "id": "claude-fable-5-1",
@@ -61,7 +65,10 @@
         "supports_vision": true,
         "forced_tool_choice_supported": false,
         "max_tool_batch_size": 8,
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "behavior": {
+          "anthropic_thinking_binding": true
+        }
       },
       {
         "id": "claude-fable-5",
@@ -111,7 +118,11 @@
         "supports_vision": true,
         "forced_tool_choice_supported": false,
         "max_tool_batch_size": 8,
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "behavior": {
+          "anthropic_fast_mode": "supported",
+          "anthropic_thinking_binding": true
+        }
       },
       {
         "id": "claude-opus-5",
@@ -136,7 +147,10 @@
         "supports_vision": true,
         "forced_tool_choice_supported": true,
         "max_tool_batch_size": 8,
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "behavior": {
+          "anthropic_fast_mode": "supported"
+        }
       },
       {
         "id": "claude-opus-4-8",
@@ -161,7 +175,10 @@
         "supports_vision": true,
         "forced_tool_choice_supported": true,
         "max_tool_batch_size": 8,
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "behavior": {
+          "anthropic_fast_mode": "supported"
+        }
       },
       {
         "id": "claude-opus-4-7",
@@ -210,7 +227,10 @@
         "supports_vision": true,
         "forced_tool_choice_supported": true,
         "max_tool_batch_size": 8,
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "behavior": {
+          "anthropic_fast_mode": "silently_standard"
+        }
       },
       {
         "id": "claude-sonnet-5-5",
