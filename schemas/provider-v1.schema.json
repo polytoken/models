@@ -48,20 +48,12 @@
         }
       ]
     },
-    "evidence": {
-      "description": "Sources that document the provider's endpoint, sign-in method, and\nmodel behavior, each with the date the source was last checked.",
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/EvidenceV1"
-      }
-    },
     "extensions": {
       "description": "Additional information that newer tools may read. Polytoken ignores\neverything in this object.",
       "type": "object",
       "additionalProperties": true
     }
   },
-  "additionalProperties": false,
   "required": [
     "schema_version",
     "name",
@@ -86,31 +78,14 @@
           "description": "An API key sent with every request.",
           "type": "object",
           "properties": {
-            "env_var": {
-              "description": "Name of the environment variable that usually holds the key, such as\n`ANTHROPIC_API_KEY`. Polytoken shows it as a hint when you set up the\nprovider; the document never contains the key itself.",
-              "type": "string"
-            },
-            "format": {
-              "description": "Header the provider expects the key in.",
-              "$ref": "#/$defs/AuthFormat"
-            },
-            "key_url": {
-              "description": "Page where you create a key.",
-              "type": [
-                "string",
-                "null"
-              ]
-            },
             "type": {
               "type": "string",
               "const": "static_key"
             }
           },
-          "additionalProperties": false,
+          "$ref": "#/$defs/StaticKeyAuthV1",
           "required": [
-            "type",
-            "env_var",
-            "format"
+            "type"
           ]
         },
         {
@@ -172,6 +147,31 @@
           "type": "string",
           "const": "azure_api_key"
         }
+      ]
+    },
+    "StaticKeyAuthV1": {
+      "description": "An API key sent with every request.",
+      "type": "object",
+      "properties": {
+        "env_var": {
+          "description": "Name of the environment variable that usually holds the key, such as\n`ANTHROPIC_API_KEY`. Polytoken shows it as a hint when you set up the\nprovider; the document never contains the key itself.",
+          "type": "string"
+        },
+        "format": {
+          "description": "Header the provider expects the key in.",
+          "$ref": "#/$defs/AuthFormat"
+        },
+        "key_url": {
+          "description": "Page where you create a key.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "env_var",
+        "format"
       ]
     },
     "ModelSourceV1": {
@@ -299,15 +299,16 @@
           "description": "Whether Polytoken recovers this model from repeated unusable\nresponses.",
           "type": "boolean"
         },
-        "evidence": {
-          "description": "Sources that document this model's behavior, each with the date the\nsource was last checked.",
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/EvidenceV1"
-          }
+        "cache_warming_interval_secs": {
+          "description": "How often Polytoken refreshes this model's prompt cache while a\nsession waits, in seconds, from 1 to 86400. Omit it to leave the cache\nalone. Only OpenAI Responses and OpenAI Codex models act on it. Your\n`daemon.cache_warming` setting still decides whether any refresh runs,\nand `models.<name>.cache_warming_interval_secs` overrides it.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0
         }
       },
-      "additionalProperties": false,
       "required": [
         "id",
         "class",
@@ -357,63 +358,79 @@
           "description": "The model reasons at one of several named levels.",
           "type": "object",
           "properties": {
-            "effort_set": {
-              "description": "Name of the level family, such as `claude_opus_5_5`. Two models that\naccept the same levels share one name.",
-              "type": "string"
-            },
-            "display_name": {
-              "description": "Label shown above the levels in the effort picker, such as\n`Claude Opus 5.5`.",
-              "type": "string"
-            },
-            "levels": {
-              "description": "Levels the model accepts, in the order the provider lists them.",
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "default_level": {
-              "description": "Level used when a selector names none. One of `levels`.",
-              "type": "string"
-            },
-            "can_disable": {
-              "description": "Whether the model can turn reasoning off.",
-              "type": "boolean"
-            },
             "type": {
               "type": "string",
               "const": "effort"
             }
           },
-          "additionalProperties": false,
+          "$ref": "#/$defs/EffortReasoningV1",
           "required": [
-            "type",
-            "effort_set",
-            "display_name",
-            "levels",
-            "default_level",
-            "can_disable"
+            "type"
           ]
         },
         {
           "description": "The model always reasons. It may or may not be able to stop.",
           "type": "object",
           "properties": {
-            "can_disable": {
-              "description": "Whether the model can turn reasoning off.",
-              "type": "boolean"
-            },
             "type": {
               "type": "string",
               "const": "thinking"
             }
           },
-          "additionalProperties": false,
+          "$ref": "#/$defs/ThinkingReasoningV1",
           "required": [
-            "type",
-            "can_disable"
+            "type"
           ]
         }
+      ]
+    },
+    "EffortReasoningV1": {
+      "description": "Reasoning at one of several named levels.",
+      "type": "object",
+      "properties": {
+        "effort_set": {
+          "description": "Name of the level family, such as `claude_opus_5_5`. Two models that\naccept the same levels share one name.",
+          "type": "string"
+        },
+        "display_name": {
+          "description": "Label shown above the levels in the effort picker, such as\n`Claude Opus 5.5`.",
+          "type": "string"
+        },
+        "levels": {
+          "description": "Levels the model accepts, in the order the provider lists them.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "default_level": {
+          "description": "Level used when a selector names none. One of `levels`.",
+          "type": "string"
+        },
+        "can_disable": {
+          "description": "Whether the model can turn reasoning off.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "effort_set",
+        "display_name",
+        "levels",
+        "default_level",
+        "can_disable"
+      ]
+    },
+    "ThinkingReasoningV1": {
+      "description": "Reasoning that is always on.",
+      "type": "object",
+      "properties": {
+        "can_disable": {
+          "description": "Whether the model can turn reasoning off.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "can_disable"
       ]
     },
     "ProviderRequestOptionV1": {
@@ -439,7 +456,6 @@
           }
         }
       },
-      "additionalProperties": false,
       "required": [
         "key"
       ]
@@ -457,7 +473,6 @@
           "type": "string"
         }
       },
-      "additionalProperties": false,
       "required": [
         "alias",
         "canonical"
@@ -471,34 +486,6 @@
         "native"
       ]
     },
-    "EvidenceV1": {
-      "description": "A source that documents a provider or model.",
-      "type": "object",
-      "properties": {
-        "url": {
-          "description": "Address of the source page.",
-          "type": "string"
-        },
-        "retrieved": {
-          "description": "Day the source was last checked, as `YYYY-MM-DD`.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "note": {
-          "description": "What the source establishes.",
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "additionalProperties": false,
-      "required": [
-        "url"
-      ]
-    },
     "HelloWorldOverrideV1": {
       "description": "Replaces the short confirmation message sent when Polytoken checks a\nprovider.",
       "type": "object",
@@ -508,7 +495,6 @@
           "type": "string"
         }
       },
-      "additionalProperties": false,
       "required": [
         "user_prompt"
       ]

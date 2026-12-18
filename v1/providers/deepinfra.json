@@ -346,12 +346,5 @@
         "compaction_strategy": "local"
       }
     ]
-  },
-  "evidence": [
-    {
-      "url": "https://docs.deepinfra.com/chat/reasoning",
-      "retrieved": "2026-11-05",
-      "note": "Reasoning effort guide; per-model IDs follow the /models endpoint"
-    }
-  ]
+  }
 }

@@ -326,12 +326,5 @@
         "compaction_strategy": "local"
       }
     ]
-  },
-  "evidence": [
-    {
-      "url": "https://platform.claude.com/docs/en/release-notes/overview",
-      "retrieved": "2026-11-09",
-      "note": "Claude model roster and per-model thinking, tool-choice, and context behavior"
-    }
-  ]
+  }
 }

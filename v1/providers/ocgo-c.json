@@ -231,20 +231,5 @@
         "compaction_strategy": "local"
       }
     ]
-  },
-  "evidence": [
-    {
-      "url": "https://opencode.ai/docs/go",
-      "note": "Go endpoints and console-side translation between request dialects"
-    },
-    {
-      "url": "https://models.dev/providers/opencode-go/",
-      "note": "Model list"
-    },
-    {
-      "url": "https://opencode.ai/docs/console/models/",
-      "retrieved": "2026-12-18",
-      "note": "Every text model also works through the other documented request APIs, translated by the OpenCode Console"
-    }
-  ]
+  }
 }

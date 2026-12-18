@@ -247,17 +247,5 @@
         "compaction_strategy": "local"
       }
     ]
-  },
-  "evidence": [
-    {
-      "url": "https://ai.google.dev/gemini-api/docs/openai",
-      "retrieved": "2026-05-24",
-      "note": "OpenAI-compatible chat completions endpoint with bearer auth"
-    },
-    {
-      "url": "https://ai.google.dev/gemini-api/docs/models/gemini",
-      "retrieved": "2026-05-24",
-      "note": "Gemini model context windows and reasoning effort"
-    }
-  ]
+  }
 }

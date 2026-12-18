@@ -249,11 +249,5 @@
         "compaction_strategy": "local"
       }
     ]
-  },
-  "evidence": [
-    {
-      "url": "https://help.aliyun.com/zh/model-studio/developer-reference/compatible-mode",
-      "note": "OpenAI-compatible endpoint with bearer-token authentication"
-    }
-  ]
+  }
 }

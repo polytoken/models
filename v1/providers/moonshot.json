@@ -113,15 +113,5 @@
         "compaction_strategy": "local"
       }
     ]
-  },
-  "evidence": [
-    {
-      "url": "https://platform.kimi.ai/docs/api/chat",
-      "note": "OpenAI-compatible chat completions endpoint"
-    },
-    {
-      "url": "https://platform.kimi.ai/docs/models",
-      "note": "Model list"
-    }
-  ]
+  }
 }

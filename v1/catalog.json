@@ -5,22 +5,22 @@
     {
       "name": "anthropic",
       "path": "providers/anthropic.json",
-      "sha256": "b66c92ae0eee6f928854327231e18f899001b8ce8bad4c6caa7d6c9284bf6aed"
+      "sha256": "0b95b6f64a26706bcc7bbfd6e605d7a9401c2d981fc77aa70fd64e30f8bcf93e"
     },
     {
       "name": "deepinfra",
       "path": "providers/deepinfra.json",
-      "sha256": "1c3511ccc93d38554c56464e9386d33be25f40f8309cffb545cf6748dcfd0980"
+      "sha256": "a244b8b015a4776df58f8a2fcd531ff355a09be058c697e512851976a92032f6"
     },
     {
       "name": "openai",
       "path": "providers/openai.json",
-      "sha256": "dcac2fdf634f49072f8c3a2aed8f807519aa5ce7e5be26dd2d6b8696d52fb231"
+      "sha256": "6dbcd29890f5b4a3f334fa71abd9ee32cfbba6c4d86a509a1c3ed2aa2fea5b42"
     },
     {
       "name": "codex",
       "path": "providers/codex.json",
-      "sha256": "8bf055035c2893379a7609ad3a78dd784b4ddf23b437802e6392225c263ee84c"
+      "sha256": "de5c4c5fa20d7cdb68f105c1b28c16b09e8c96ecc9c9abe025366a666c9ba88a"
     },
     {
       "name": "copilot",
@@ -35,27 +35,27 @@
     {
       "name": "zai",
       "path": "providers/zai.json",
-      "sha256": "07344f62e7cd5ad0224067975157b2a130a6d565104f7b00b9fbc5dd81fa8bf9"
+      "sha256": "9b463c40736f12b1add917b9df42e90d01f67372386c40d808f19cf9c668a3ec"
     },
     {
       "name": "minimax",
       "path": "providers/minimax.json",
-      "sha256": "6c790aabf7203a15e44297f7e1f3ef467db220db0e53fd723c78a04b8db83ffd"
+      "sha256": "e32dbd6cbf4999fef5f8c2b74a16fcc02d7167e884393f1f4205330ee7a832aa"
     },
     {
       "name": "deepseek",
       "path": "providers/deepseek.json",
-      "sha256": "6620d3847e7b3002a020ddd362809f4c4bd37dd42c113bb725067d13f1f1b83f"
+      "sha256": "08cea6335a7e585140b426bbad2a2ee1b0f444b861571d6e45106c4c36468f99"
     },
     {
       "name": "google-ai",
       "path": "providers/google-ai.json",
-      "sha256": "371dcc91a2b26910b787b106968deb6a5095615b949a5a5bdd1b5107a4d499f4"
+      "sha256": "5e397d33622e512ba5f593056ab109f5fb88bf5e4d19a9b02da90dc820196685"
     },
     {
       "name": "openrouter",
       "path": "providers/openrouter.json",
-      "sha256": "c5a4cc7d71790f28f40c6e4a86f2b6ee8f5975e50c0f739a23fe2a14b37029c2"
+      "sha256": "1457ad4605c5065b2df45008a19c0532ce761ca6c4c65d47743a6bee7727a6b5"
     },
     {
       "name": "umans",
@@ -65,42 +65,42 @@
     {
       "name": "neuralwatt",
       "path": "providers/neuralwatt.json",
-      "sha256": "bbc0bbb536192c392a4c8ab4cfd1fd6503f67f683e490467d7448dc60a9c13bc"
+      "sha256": "d9c6b6a7f7e7966598ab6d9797e0b14a2b8771c61a657bdda0cee3fd942f64f9"
     },
     {
       "name": "kimicode",
       "path": "providers/kimicode.json",
-      "sha256": "b1cffffcdc9c6fb854aeac17630124ff772342ada37d2e251eb082c4f70d012b"
+      "sha256": "5d2a5f7e7f9f358b93ffa24a90e7aee1541e5c71d0f543406e075a46c32be770"
     },
     {
       "name": "moonshot",
       "path": "providers/moonshot.json",
-      "sha256": "de727922bab79f260b599c7dfea0bde72d69907884c3d6d9b60fc253a54070d5"
+      "sha256": "106fae7c1911ccfab3aa9c89dff2c98adf7263cf81657f77530b785b897cf0fc"
     },
     {
       "name": "ocgo-c",
       "path": "providers/ocgo-c.json",
-      "sha256": "ffe79f269ab05b5140293d24e57551ad19ecc06b1cfa28f555e537d2e10bf028"
+      "sha256": "8d511edb5be83f461740bfb5d5a3c9471131b1ae4cee5bdbabffac9a551c485d"
     },
     {
       "name": "qwencloud",
       "path": "providers/qwencloud.json",
-      "sha256": "e0dcb06a4f0aaa9d1ce3e2718b9ec5fa8485314cba8b0f0b4297c78778a3be82"
+      "sha256": "9f9f9f0ce2b2f739214430c2263d9d3543bb2ddbcc8d312bdbe6068de849eef2"
     },
     {
       "name": "mistral",
       "path": "providers/mistral.json",
-      "sha256": "da5430354c917198e444a65baacdb841124d9fd3247455086c3004a935ef4280"
+      "sha256": "f7e02a1b8e13af1ccf9797a8852dfcb113c25be4a04e2be83a67db55f3d4a79c"
     },
     {
       "name": "fireworks",
       "path": "providers/fireworks.json",
-      "sha256": "d1157ad5b8f4e97130d3283cd468377ca7654050d8f5c1aee94869d48c656349"
+      "sha256": "24e743e0b708d3e5a1fbb5641796a889e58a8147fd05340fbc6ce1d6191c4573"
     },
     {
       "name": "ollama-cloud",
       "path": "providers/ollama-cloud.json",
-      "sha256": "fe84e8d97a00e32f795f3eb6d9eccebb1d5b58190cd15b0b6bafab63593e3fdc"
+      "sha256": "633b398a2057b2428fa275dad5f441b65b72ece1c34a5904fb1d323b667e8ba4"
     }
   ]
 }

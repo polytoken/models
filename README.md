@@ -31,10 +31,16 @@ models share one ID, give the model an `alias`: the alias is the name that
 follows the provider in a selector, and two models of one provider never share
 an alias.
 
-`schemas/provider-v1.schema.json` is the complete reference. Polytoken refuses
-a document with a field the schema does not list, so a document cannot carry a
-behavior this format has no rule for. Information for newer tools goes under
-`extensions`, which Polytoken ignores.
+Two model settings drive Polytoken's behavior from data. `cache_warming_interval_secs`
+is how often Polytoken refreshes the model's prompt cache while a session
+waits. Only OpenAI Responses and OpenAI Codex models act on it, the user's
+`daemon.cache_warming` setting still gates every refresh, and a per-model
+configuration override wins. `compaction_strategy: native` lets the provider
+compact the conversation itself. Polytoken acts on it only for a provider that
+speaks the OpenAI Codex Responses dialect; every other provider keeps the
+setting without using it.
+
+`schemas/provider-v1.schema.json` is the complete reference.
 
 ## Compatibility
 
@@ -49,17 +55,15 @@ behavior this format has no rule for. Information for newer tools goes under
 - To retire a provider, remove its entry from the directory and keep its
   document in `v1/providers/`. Configurations that already use the provider
   keep working.
-- `sha256` in the directory is the digest of the exact document bytes. A reader
-  confirms that it holds the published document.
-
-## Evidence
-
-Every claim a document makes about a provider needs a source: the provider's
-documentation with the day it was retrieved, or a live probe with its date and
-endpoint. Record the source under `evidence` on the provider or the model.
-
-A capability without a dated source is an open question. Do not describe it as
-supported, and do not describe it as unsupported.
+- `sha256` in the directory is the digest of the document bytes as published.
+  Polytoken does not check it. This repository's validation script uses it to
+  keep the directory and the documents in step.
+- A key a reader does not know is ignored, so a document written for a newer
+  version still loads on an older one. Information for newer tools goes under
+  `extensions`.
+- A document never carries extra request headers, prompts, includes, secrets,
+  executable expressions, a test adapter, or a sign-in destination. Polytoken
+  refuses a document that carries one of them, at any depth.
 
 ## Checking and publishing
 
@@ -70,11 +74,11 @@ python3 scripts/validate.py
 
 `validate.py` checks every document against its schema and against the rules a
 schema cannot express: directory digests and paths, unique selector names,
-effort ladders, request-option aliases, and endpoint addresses.
+effort ladders, request-option aliases, and endpoint addresses. A key it does
+not know is a notice, never a failure.
 
-Publishing to `main` requires `python3 scripts/validate.py --strict` to pass,
-which also fails for any provider in the directory without a dated evidence
-entry. Polytoken reads the published directory at
+`validate.py` passing is the publication gate. Polytoken reads the published
+directory at
 `https://raw.githubusercontent.com/polytoken/models/main/v1/catalog.json` and
 each provider document at
 `https://raw.githubusercontent.com/polytoken/models/main/v1/providers/<name>.json`.

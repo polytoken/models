@@ -85,7 +85,8 @@
             ]
           }
         ],
-        "compaction_strategy": "native"
+        "compaction_strategy": "native",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-5.6-sol",
@@ -125,7 +126,8 @@
             ]
           }
         ],
-        "compaction_strategy": "native"
+        "compaction_strategy": "native",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-5.6-terra",
@@ -164,7 +166,8 @@
             ]
           }
         ],
-        "compaction_strategy": "native"
+        "compaction_strategy": "native",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-5.6-terra",
@@ -204,7 +207,8 @@
             ]
           }
         ],
-        "compaction_strategy": "native"
+        "compaction_strategy": "native",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-5.6-luna",
@@ -246,7 +250,8 @@
             ]
           }
         ],
-        "compaction_strategy": "native"
+        "compaction_strategy": "native",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-5.6-luna",
@@ -289,7 +294,8 @@
             ]
           }
         ],
-        "compaction_strategy": "native"
+        "compaction_strategy": "native",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-daybreak-blue-latest",
@@ -368,7 +374,8 @@
             ]
           }
         ],
-        "compaction_strategy": "native"
+        "compaction_strategy": "native",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6-astra",
@@ -408,7 +415,8 @@
             ]
           }
         ],
-        "compaction_strategy": "native"
+        "compaction_strategy": "native",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6-sol",
@@ -448,7 +456,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6-sol",
@@ -489,7 +498,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6-luna",
@@ -531,7 +541,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6-luna",
@@ -574,7 +585,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6.1-sol",
@@ -613,7 +625,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6.1-sol",
@@ -653,7 +666,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6.1-terra",
@@ -693,7 +707,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6.1-terra",
@@ -734,7 +749,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6.3-astra",
@@ -773,7 +789,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6.3-astra",
@@ -813,7 +830,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6.2-astra",
@@ -852,7 +870,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6.2-astra",
@@ -892,7 +911,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6.2-sol",
@@ -931,7 +951,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6.2-sol",
@@ -971,14 +992,9 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       }
     ]
-  },
-  "evidence": [
-    {
-      "url": "https://developers.openai.com/codex/changelog",
-      "note": "ChatGPT-authenticated Codex model lineup and product context windows"
-    }
-  ]
+  }
 }

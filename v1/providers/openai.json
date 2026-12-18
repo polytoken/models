@@ -150,7 +150,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-5.6-terra",
@@ -189,7 +190,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-5.6-luna",
@@ -231,7 +233,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-daybreak-blue-latest",
@@ -310,7 +313,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6-sol",
@@ -350,7 +354,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6-luna",
@@ -392,7 +397,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6.1-sol",
@@ -431,7 +437,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6.1-terra",
@@ -471,7 +478,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6.3-astra",
@@ -510,7 +518,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6.2-astra",
@@ -549,7 +558,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       },
       {
         "id": "gpt-6.2-sol",
@@ -588,7 +598,8 @@
             ]
           }
         ],
-        "compaction_strategy": "local"
+        "compaction_strategy": "local",
+        "cache_warming_interval_secs": 1560
       }
     ]
   }

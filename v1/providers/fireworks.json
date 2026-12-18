@@ -81,14 +81,7 @@
         "supports_vision": true,
         "forced_tool_choice_supported": false,
         "max_tool_batch_size": 8,
-        "compaction_strategy": "local",
-        "evidence": [
-          {
-            "url": "https://docs.fireworks.ai/guides/querying-vision-language-models",
-            "retrieved": "2026-12-18",
-            "note": "Image input is demonstrated on this model"
-          }
-        ]
+        "compaction_strategy": "local"
       },
       {
         "id": "accounts/fireworks/models/kimi-k2p6",
@@ -127,14 +120,7 @@
         "supports_vision": false,
         "forced_tool_choice_supported": true,
         "max_tool_batch_size": 8,
-        "compaction_strategy": "local",
-        "evidence": [
-          {
-            "url": "https://docs.fireworks.ai/guides/function-calling",
-            "retrieved": "2026-12-18",
-            "note": "Function calling is demonstrated on this model"
-          }
-        ]
+        "compaction_strategy": "local"
       },
       {
         "id": "accounts/fireworks/models/glm-5p2",
@@ -284,26 +270,5 @@
         "compaction_strategy": "local"
       }
     ]
-  },
-  "evidence": [
-    {
-      "url": "https://docs.fireworks.ai/tools-sdks/anthropic-compatibility",
-      "note": "Anthropic Messages API with bearer auth"
-    },
-    {
-      "url": "https://docs.fireworks.ai/api-reference/post-chatcompletions",
-      "retrieved": "2026-12-18",
-      "note": "`tool_choice` accepts `none`, `auto`, `required`, `any`, or a named function; supported models are listed in the model library"
-    },
-    {
-      "url": "https://docs.fireworks.ai/guides/function-calling",
-      "retrieved": "2026-12-18",
-      "note": "Function calling on the Chat Completions API, demonstrated on `accounts/fireworks/models/kimi-k2-instruct-0905`"
-    },
-    {
-      "url": "https://docs.fireworks.ai/guides/querying-vision-language-models",
-      "retrieved": "2026-12-18",
-      "note": "Image input on the Chat Completions API, demonstrated on `accounts/fireworks/models/kimi-k2p5`"
-    }
-  ]
+  }
 }

@@ -24,7 +24,6 @@
       }
     }
   },
-  "additionalProperties": false,
   "required": [
     "schema_version",
     "revision",
@@ -44,11 +43,10 @@
           "type": "string"
         },
         "sha256": {
-          "description": "SHA-256 digest of the exact document bytes, as 64 lowercase hex\ndigits. It lets a reader confirm it holds the published document.",
+          "description": "SHA-256 digest of the document bytes as published, as 64 lowercase\nhex digits. Polytoken does not check it. The repository's validation\nscript uses it to keep the directory and the documents in step.",
           "type": "string"
         }
       },
-      "additionalProperties": false,
       "required": [
         "name",
         "path",

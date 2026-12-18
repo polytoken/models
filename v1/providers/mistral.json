@@ -231,16 +231,5 @@
         "compaction_strategy": "local"
       }
     ]
-  },
-  "evidence": [
-    {
-      "url": "https://docs.mistral.ai/api/endpoint/chat",
-      "note": "Chat completions endpoint with bearer auth"
-    },
-    {
-      "url": "https://docs.mistral.ai/inference/priority-tier",
-      "retrieved": "2026-10-31",
-      "note": "Priority tier selector; vision flags live-verified the same day"
-    }
-  ]
+  }
 }

@@ -265,12 +265,5 @@
         "compaction_strategy": "local"
       }
     ]
-  },
-  "evidence": [
-    {
-      "url": "https://docs.ollama.com/api/openai-compatibility",
-      "retrieved": "2026-12-18",
-      "note": "The cloud API is served at ollama.com and takes the `OLLAMA_API_KEY` key"
-    }
-  ]
+  }
 }

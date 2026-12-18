@@ -88,17 +88,5 @@
         "compaction_strategy": "local"
       }
     ]
-  },
-  "evidence": [
-    {
-      "url": "https://api-docs.deepseek.com/guides/anthropic_api",
-      "retrieved": "2026-07-31",
-      "note": "Anthropic-compatible base URL and model IDs"
-    },
-    {
-      "url": "https://api-docs.deepseek.com/guides/thinking_mode",
-      "retrieved": "2026-09-10",
-      "note": "Thinking effort levels and the Flash and Pro effort mapping"
-    }
-  ]
+  }
 }

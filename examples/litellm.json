@@ -66,11 +66,5 @@
         "max_tool_batch_size": 8
       }
     ]
-  },
-  "evidence": [
-    {
-      "url": "https://docs.litellm.ai/docs/proxy/quick_start",
-      "note": "The proxy serves an OpenAI-compatible API under its base URL"
-    }
-  ]
+  }
 }

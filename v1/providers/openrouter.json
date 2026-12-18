@@ -12,12 +12,5 @@
   },
   "model_source": {
     "type": "upstream"
-  },
-  "evidence": [
-    {
-      "url": "https://openrouter.ai/docs/guides/overview/models",
-      "retrieved": "2026-12-18",
-      "note": "The Models API lists each model with its capabilities, so the provider lists its own models"
-    }
-  ]
+  }
 }

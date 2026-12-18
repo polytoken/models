@@ -11,17 +11,5 @@
   },
   "model_source": {
     "type": "upstream"
-  },
-  "evidence": [
-    {
-      "url": "https://docs.neuralwatt.com/api/models",
-      "retrieved": "2026-12-18",
-      "note": "`GET /v1/models` returns the public catalog without a key and the customer catalog with a key, so the provider lists its own models"
-    },
-    {
-      "url": "https://docs.neuralwatt.com/api/chat-completions",
-      "retrieved": "2026-12-18",
-      "note": "`/v1/chat/completions` is the chat completions endpoint"
-    }
-  ]
+  }
 }
