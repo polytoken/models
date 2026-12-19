@@ -26,32 +26,6 @@
         "max_tool_batch_size": 8
       },
       {
-        "id": "anthropic/claude-sonnet-4-6",
-        "alias": "claude-sonnet-4-6",
-        "class": "full",
-        "variant": "claude",
-        "reasoning": {
-          "type": "effort",
-          "effort_set": "claude_sonnet_4_6",
-          "display_name": "Claude Sonnet 4.6",
-          "levels": [
-            "low",
-            "medium",
-            "high"
-          ],
-          "default_level": "high",
-          "can_disable": false
-        },
-        "max_tokens": 64000,
-        "context_window": 500000,
-        "supports_vision": true,
-        "forced_tool_choice_supported": true,
-        "max_tool_batch_size": 8,
-        "extra_default_classes": [
-          "mini"
-        ]
-      },
-      {
         "id": "openai/gpt-4o-mini",
         "alias": "gpt-4o-mini",
         "class": "mini",
