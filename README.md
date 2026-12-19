@@ -2,8 +2,9 @@
 
 This repository holds the provider data Polytoken reads at run time: which
 providers exist, how each one signs in, and which models each one offers.
-Adding a model, a provider, or a correction here changes what Polytoken offers
-without a new Polytoken release.
+Adding a model or a correction here changes what Polytoken offers
+without a new Polytoken release. A new provider reaches the provider picker
+only through a data file that a Polytoken release installs.
 
 ## Layout
 
@@ -150,10 +151,14 @@ To change the data:
 3. Open a pull request, or push to `main` on the maintainer's explicit
    instruction.
 
-Polytoken reads the published directory at
+Polytoken downloads the published directory at
 `https://raw.githubusercontent.com/polytoken/models/main/v1/catalog.json` and
 each provider document at
-`https://raw.githubusercontent.com/polytoken/models/main/v1/providers/<name>.json`.
+`https://raw.githubusercontent.com/polytoken/models/main/v1/providers/<name>.json`
+only when an installation has no data file. After that, an installation reads
+the directory from its data file and refreshes, at a session launch when the
+copy is older than 72 hours, only the documents that user configurations
+select.
 
 A Polytoken release carries a generated copy of this data,
 `polytoken-models-v1.json`, built from one commit of this repository. That
