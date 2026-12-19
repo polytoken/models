@@ -88,5 +88,13 @@
         "compaction_strategy": "local"
       }
     ]
-  }
+  },
+  "effort_ladders": [
+    {
+      "name": "deepseek_v4",
+      "display_name": "DeepSeek V4",
+      "default_level": "high",
+      "levels": ["high", "max"]
+    }
+  ]
 }

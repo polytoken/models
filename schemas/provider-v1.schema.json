@@ -52,6 +52,42 @@
       "description": "Additional information that newer tools may read. Polytoken ignores\neverything in this object.",
       "type": "object",
       "additionalProperties": true
+    },
+    "model_gates": {
+      "description": "Request behavior for models the provider serves without listing them, keyed by upstream model ID. It applies when a configuration adds one of these IDs as a model of this provider.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/ModelBehaviorV1"
+      }
+    },
+    "effort_ladders": {
+      "description": "Effort ladders the provider keeps valid although no listed model names them, so a configuration that names one keeps loading.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "display_name", "default_level", "levels"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,127}$"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "default_level": {
+            "type": "string"
+          },
+          "levels": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
     }
   },
   "required": [

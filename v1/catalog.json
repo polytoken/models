@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "revision": 2,
+  "revision": 3,
   "providers": [
     {
       "name": "anthropic",
       "path": "providers/anthropic.json",
-      "sha256": "d21dbf14e81177c6c48b96d1c51ed1446cabc98973305757403869a7ee5dfca3"
+      "sha256": "ac1088223d04bf9c5a8ead1ac2e4b91caff294a6f03efb80da29793c24f8ad64"
     },
     {
       "name": "deepinfra",
@@ -45,7 +45,7 @@
     {
       "name": "deepseek",
       "path": "providers/deepseek.json",
-      "sha256": "08cea6335a7e585140b426bbad2a2ee1b0f444b861571d6e45106c4c36468f99"
+      "sha256": "81a583c5ebe33a73f11de1cba8c8c9c21d2e4ffdb89d62f088716e682d9c8783"
     },
     {
       "name": "google-ai",

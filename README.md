@@ -116,6 +116,13 @@ the `providers` block.
   not know reads as not declared, so a document written for a newer Polytoken
   still loads on an older one. Information for newer tools goes under
   `extensions`.
+- `model_gates` gives the request behavior of models the provider serves
+  without listing them, keyed by upstream model ID. A configuration that adds
+  one of these IDs as a model of the provider gets that behavior. Each key
+  is a model ID the document does not list as a model.
+- `effort_ladders` names effort ladders that no listed model uses, so a
+  configuration that names one keeps loading. Each name, level, and default
+  follows the rules for a model's `reasoning`.
 - A document never carries extra request headers, prompts, includes, secrets,
   executable expressions, a test adapter, or a sign-in destination. Polytoken
   refuses a document that carries one of them, at any depth.

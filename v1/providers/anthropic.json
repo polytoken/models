@@ -346,5 +346,13 @@
         "compaction_strategy": "local"
       }
     ]
+  },
+  "model_gates": {
+    "claude-mythos-5-1": {
+      "anthropic_thinking_binding": true
+    },
+    "claude-mythos-5-2": {
+      "anthropic_thinking_binding": true
+    }
   }
 }
