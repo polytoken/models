@@ -24,6 +24,7 @@ from urllib.parse import urlsplit
 
 try:
     from jsonschema import Draft202012Validator
+    from jsonschema.exceptions import best_match
 except ImportError:  # pragma: no cover
     sys.exit("jsonschema is required: python3 -m pip install jsonschema")
 
@@ -96,20 +97,43 @@ def check_address(value: str, report: Report, where: str, *, endpoint: bool) -> 
 def refuse_forbidden(value: object, report: Report, where: str) -> None:
     if isinstance(value, dict):
         for key, child in value.items():
-            if key == "request_options" and isinstance(child, list):
-                for option in child:
-                    if not isinstance(option, dict):
-                        continue
-                    for option_key in option:
-                        if option_key != "key" and option_key in FORBIDDEN_FIELDS:
-                            report.error(where, f"no provider document carries a {option_key!r} field")
-                continue
-            if key in FORBIDDEN_FIELDS:
-                report.error(where, f"no provider document carries a {key!r} field")
-            refuse_forbidden(child, report, where)
+            if key == "request_options":
+                refuse_forbidden_request_options(child, report, where)
+            else:
+                refuse_forbidden_field(key, child, report, where)
     elif isinstance(value, list):
         for child in value:
             refuse_forbidden(child, report, where)
+
+
+def refuse_forbidden_request_options(value: object, report: Report, where: str) -> None:
+    if not isinstance(value, list):
+        refuse_forbidden(value, report, where)
+        return
+    for option in value:
+        if not isinstance(option, dict):
+            continue
+        for key, child in option.items():
+            if key != "key":
+                refuse_forbidden_field(key, child, report, where)
+
+
+def refuse_forbidden_field(key: str, child: object, report: Report, where: str) -> None:
+    if key in FORBIDDEN_FIELDS:
+        report.error(where, f"no provider document carries a {key!r} field")
+    refuse_forbidden(child, report, where)
+
+
+def field_path(error) -> str:
+    return "".join(
+        f"[{part}]" if isinstance(part, int) else f".{part}" for part in error.absolute_path
+    )
+
+
+def check_schema(validator: Draft202012Validator, document: object, report: Report, where: str) -> None:
+    for error in validator.iter_errors(document):
+        relevant = best_match([error])
+        report.error(where + field_path(relevant), relevant.message)
 
 
 def notice_unknown(value: object, known: dict, report: Report, where: str) -> None:
@@ -257,8 +281,7 @@ def main() -> int:
     for document_path in sorted(providers_dir.glob("*.json")) if providers_dir.is_dir() else []:
         where = f"v1/providers/{document_path.name}"
         document, _ = load(document_path)
-        for error in provider_validator.iter_errors(document):
-            report.error(where, error.message)
+        check_schema(provider_validator, document, report, where)
         refuse_forbidden(document, report, where)
         name = check_provider(document, report, where, provider_keys, model_keys)
         if name != document_path.stem:
@@ -270,8 +293,7 @@ def main() -> int:
     for example_path in sorted(examples_dir.glob("*.json")) if examples_dir.is_dir() else []:
         where = f"examples/{example_path.name}"
         document, _ = load(example_path)
-        for error in provider_validator.iter_errors(document):
-            report.error(where, error.message)
+        check_schema(provider_validator, document, report, where)
         refuse_forbidden(document, report, where)
         check_provider(document, report, where, provider_keys, model_keys)
 

@@ -16,6 +16,7 @@ without a new Polytoken release: an installation checks this directory again
 | `schemas/catalog-index-v1.schema.json` | The JSON Schema of the directory. |
 | `examples/litellm.json` | A complete provider document for a self-hosted LiteLLM gateway. |
 | `scripts/validate.py` | Checks this checkout against the schemas and the rules below. |
+| `scripts/test_validate.py` | Tests for the rules the schema cannot express. |
 
 ## Provider document
 
@@ -118,7 +119,11 @@ the `providers` block.
   documents in step.
 - Polytoken ignores a key it does not know, and treats a `behavior` value it
   does not know as not declared, so a document written for a newer Polytoken
-  still loads on an older one. Information for newer tools goes under
+  still loads on an older one. A value it does not know in a model's `class`,
+  `variant` or `reasoning` makes it leave that model out; in a provider's
+  `auth` or `model_source` it leaves the provider out of use; a
+  `compaction_strategy` or an `extra_default_classes` entry it does not know
+  reads as not declared. Information for newer tools goes under
   `extensions`.
 - `model_gates` gives the request behavior of models the provider serves
   without listing them, keyed by upstream model ID. A configuration that adds
@@ -136,14 +141,17 @@ the `providers` block.
 
 ```sh
 python3 -m pip install jsonschema
+python3 -m unittest discover -s scripts -p "test_*.py"
 python3 scripts/validate.py
 ```
 
 `validate.py` checks every document against its schema and against the rules a
 schema cannot express: directory digests and paths, unique selector names,
-effort ladders, request-option aliases, and endpoint addresses. A key it does
-not know is a notice, never a failure. The same check runs in CI on every pull
-request and on every push to `main`.
+effort ladders, request-option aliases, and endpoint addresses. A schema error
+names the field inside the document. A key it does not know is a notice, never
+a failure. `scripts/test_validate.py` holds the tests for the rules beyond the
+schema. The same commands run in CI on every pull request and on every push
+to `main`.
 
 To change the data:
 
