@@ -2,9 +2,9 @@
 
 This repository holds the provider data Polytoken reads at run time: which
 providers exist, how each one signs in, and which models each one offers.
-Adding a model or a correction here changes what Polytoken offers
-without a new Polytoken release. A new provider reaches the provider picker
-only through a data file that a Polytoken release installs.
+Adding a model, a provider, or a correction here changes what Polytoken offers
+without a new Polytoken release: an installation checks this directory again
+72 hours after its last check.
 
 ## Layout
 
@@ -22,8 +22,9 @@ only through a data file that a Polytoken release installs.
 A provider document is data only. It names the request dialect the provider
 speaks, its base URL, the sign-in method it expects, and either a list of
 models (`model_source.type: curated`) or a declaration that the provider lists
-its own models (`model_source.type: upstream`). A document never contains an
-API key, a prompt, an executable expression, or an extra request header.
+its own models (`model_source.type: upstream`). A document never carries
+secrets, prompts, or executable content; [Compatibility](#compatibility)
+lists everything Polytoken refuses.
 
 Each model carries the ID the provider's API expects, the size class it fits,
 how its reasoning is controlled, its limits, and the request options it accepts
@@ -42,8 +43,8 @@ speaks the OpenAI Codex Responses dialect; every other provider keeps the
 setting without using it.
 
 A model's `behavior` object carries the request details its request dialect
-cannot infer from the model's other settings, so a new model ID needs no
-change to Polytoken. Each key is optional and applies only to the dialect it
+cannot infer from the model's other settings, so a model that fits the existing
+keys needs no change to Polytoken. Each key is optional and applies only to the dialect it
 names. `anthropic_fast_mode` says how the model answers a fast request on
 Anthropic's own API: `supported`, `supported_without_beta`,
 `silently_standard`, or `unsupported`. `anthropic_thinking_binding: true`
@@ -64,7 +65,7 @@ A provider document does not have to live in this repository. Any HTTPS
 address or local path that holds one works as a provider in Polytoken, so a
 company can publish its own document for a self-hosted gateway.
 `examples/litellm.json` is a complete document for a LiteLLM gateway. In
-Polytoken, point a provider at a local copy with
+Polytoken, select a local copy of it with
 `providers.<name>.provider_file`:
 
 ```yaml
@@ -100,7 +101,7 @@ the `providers` block.
   shape, to a required field, to what a field means, or to how a provider is
   identified or trusted. A new major version is published in parallel with the
   one before it. `v1/` stays in place and stays readable, and the new version
-  gets its own directory and its own directory file, so configurations that
+  gets its own folder and its own `catalog.json`, so configurations that
   name a `v1` address keep working. An additive change, such as a new optional
   key or a new value of `behavior`, stays in the current version.
 - The directory has its own `schema_version` and a `revision`. Every published
@@ -111,10 +112,12 @@ the `providers` block.
   document in `v1/providers/`. Configurations that already use the provider
   keep working.
 - `sha256` in the directory is the digest of the document bytes as published.
-  Polytoken does not check it. This repository's validation script uses it to
-  keep the directory and the documents in step.
-- A key a reader does not know is ignored, and a `behavior` value a reader does
-  not know reads as not declared, so a document written for a newer Polytoken
+  When a new revision reaches an installation, Polytoken downloads each
+  document whose digest changed and keeps the others. This repository's
+  validation script uses the same digests to keep the directory and the
+  documents in step.
+- Polytoken ignores a key it does not know, and treats a `behavior` value it
+  does not know as not declared, so a document written for a newer Polytoken
   still loads on an older one. Information for newer tools goes under
   `extensions`.
 - `model_gates` gives the request behavior of models the provider serves
@@ -154,15 +157,18 @@ To change the data:
 Polytoken downloads the published directory at
 `https://raw.githubusercontent.com/polytoken/models/main/v1/catalog.json` and
 each provider document at
-`https://raw.githubusercontent.com/polytoken/models/main/v1/providers/<name>.json`
-only when an installation has no data file. After that, an installation reads
-the directory from its data file and refreshes, at a session launch when the
-copy is older than 72 hours, only the documents that user configurations
-select.
+`https://raw.githubusercontent.com/polytoken/models/main/v1/providers/<name>.json`.
+An installation starts from the copy its release shipped and reads the
+directory at a session launch when the last check is 72 hours old or older.
+A higher revision makes it download each document that is new or whose
+`sha256` changed, keep the others, and switch to the new list in one step. A
+new provider therefore reaches the provider picker once the directory's
+revision is raised. A failed check leaves the previous list in use.
 
 A Polytoken release carries a generated copy of this data,
 `polytoken-models-v1.json`, built from one commit of this repository. That
 copy is what a fresh installation starts from, and the Polytoken release
-tooling regenerates it with `just models-sidecar-refresh`. Before a release, a
-new Polytoken version runs its reader against the commit you intend to
-publish.
+tooling regenerates it with `just models-sidecar-refresh`. Before a release,
+run `just models-sidecar-check` in the Polytoken repository: it regenerates
+the copy from the commit you intend to publish and fails when the committed
+copy differs.
