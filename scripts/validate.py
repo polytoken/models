@@ -3,7 +3,8 @@
 
 Checks every document against the published JSON Schema, then against the
 rules a schema cannot express: directory digests and paths, unique selector
-suffixes, effort ladders, request-option aliases, and endpoint addresses.
+suffixes, effort ladders, request-option aliases, endpoint addresses, and
+removed providers.
 
 Usage: scripts/validate.py
 
@@ -46,6 +47,12 @@ FORBIDDEN_FIELDS = {
     "exec", "substitution", "substitutions", "test", "test_provider",
     "test_adapter", "oauth", "login", "device_flow", "token_url",
     "authorize_url", "destination",
+}
+REMOVED_PROVIDERS = {
+    "umans",
+    "copilot",
+    "openrouter",
+    "neuralwatt",
 }
 
 
@@ -240,16 +247,16 @@ def check_provider(document: dict, report: Report, where: str, provider_keys: di
     return name
 
 
-def main() -> int:
+def main(root: Path = ROOT) -> int:
     report = Report()
-    provider_schema = json.loads((ROOT / "schemas/provider-v1.schema.json").read_text())
-    index_schema = json.loads((ROOT / "schemas/catalog-index-v1.schema.json").read_text())
+    provider_schema = json.loads((root / "schemas/provider-v1.schema.json").read_text())
+    index_schema = json.loads((root / "schemas/catalog-index-v1.schema.json").read_text())
     provider_validator = Draft202012Validator(provider_schema)
     index_validator = Draft202012Validator(index_schema)
     provider_keys = provider_schema.get("properties", {})
     model_keys = provider_schema.get("$defs", {}).get("ProviderModelV1", {}).get("properties", {})
 
-    index_path = ROOT / "v1/catalog.json"
+    index_path = root / "v1/catalog.json"
     index, _ = load(index_path)
     for error in index_validator.iter_errors(index):
         report.error("v1/catalog.json", error.message)
@@ -267,9 +274,11 @@ def main() -> int:
         if name in listed:
             report.error(where, f"provider {name!r} is listed twice")
         listed[name] = pointer
+        if name in REMOVED_PROVIDERS:
+            report.error(where, f"provider {name!r} is removed; the directory does not list it again")
         if pointer.get("path") != f"providers/{name}.json":
             report.error(where, f"path {pointer.get('path')!r} is not exactly 'providers/{name}.json'")
-        document_path = ROOT / "v1" / "providers" / f"{name}.json"
+        document_path = root / "v1" / "providers" / f"{name}.json"
         if not document_path.is_file():
             report.error(where, f"providers/{name}.json does not exist")
             continue
@@ -277,9 +286,12 @@ def main() -> int:
         if pointer.get("sha256") != digest:
             report.error(where, f"sha256 does not match the bytes of providers/{name}.json (actual {digest})")
 
-    providers_dir = ROOT / "v1/providers"
+    providers_dir = root / "v1/providers"
     for document_path in sorted(providers_dir.glob("*.json")) if providers_dir.is_dir() else []:
         where = f"v1/providers/{document_path.name}"
+        if document_path.stem in REMOVED_PROVIDERS:
+            report.error(where, f"provider {document_path.stem!r} is removed; its document does not return to v1/providers")
+            continue
         document, _ = load(document_path)
         check_schema(provider_validator, document, report, where)
         refuse_forbidden(document, report, where)
@@ -289,7 +301,7 @@ def main() -> int:
         if name not in listed:
             report.notice(where, "this provider is not in the directory; configurations that already use it keep working")
 
-    examples_dir = ROOT / "examples"
+    examples_dir = root / "examples"
     for example_path in sorted(examples_dir.glob("*.json")) if examples_dir.is_dir() else []:
         where = f"examples/{example_path.name}"
         document, _ = load(example_path)

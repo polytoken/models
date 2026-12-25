@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 3,
+  "revision": 4,
   "providers": [
     {
       "name": "anthropic",
@@ -21,11 +21,6 @@
       "name": "codex",
       "path": "providers/codex.json",
       "sha256": "de5c4c5fa20d7cdb68f105c1b28c16b09e8c96ecc9c9abe025366a666c9ba88a"
-    },
-    {
-      "name": "copilot",
-      "path": "providers/copilot.json",
-      "sha256": "3127f7fa2f4f20a964f5d0c96ffc9e4cd771777a11b7d88f474b3049d082839e"
     },
     {
       "name": "xiaomi",
@@ -51,21 +46,6 @@
       "name": "google-ai",
       "path": "providers/google-ai.json",
       "sha256": "5e397d33622e512ba5f593056ab109f5fb88bf5e4d19a9b02da90dc820196685"
-    },
-    {
-      "name": "openrouter",
-      "path": "providers/openrouter.json",
-      "sha256": "1457ad4605c5065b2df45008a19c0532ce761ca6c4c65d47743a6bee7727a6b5"
-    },
-    {
-      "name": "umans",
-      "path": "providers/umans.json",
-      "sha256": "e8ee938db91b9f58d298bd2b9962f660f102a661328f409a494e3fdf20684612"
-    },
-    {
-      "name": "neuralwatt",
-      "path": "providers/neuralwatt.json",
-      "sha256": "d9c6b6a7f7e7966598ab6d9797e0b14a2b8771c61a657bdda0cee3fd942f64f9"
     },
     {
       "name": "kimicode",

@@ -6,8 +6,13 @@ root of this repository.
 
 from __future__ import annotations
 
+import contextlib
+import hashlib
 import importlib.util
+import io
 import json
+import shutil
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -92,6 +97,46 @@ class SchemaErrorTest(unittest.TestCase):
                 self.assertTrue(
                     errors[0].startswith(f"v1/providers/example.json.{field}"),
                     errors[0],
+                )
+
+
+class RemovedProviderTest(unittest.TestCase):
+    def test_a_removed_provider_is_refused_in_the_directory_and_on_disk(self):
+        for name in ["umans", "copilot", "openrouter", "neuralwatt"]:
+            document = json.dumps(
+                {
+                    "schema_version": 1,
+                    "name": name,
+                    "display_name": name,
+                    "implementation": "open_router_messages",
+                    "url": "https://example.com/v1",
+                    "auth": {"type": "static_key", "env_var": f"{name.upper()}_API_KEY", "format": "bearer_token"},
+                    "model_source": {"type": "upstream"},
+                }
+            ).encode()
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                for folder in ["schemas", "v1", "examples"]:
+                    shutil.copytree(ROOT / folder, root / folder)
+                (root / "v1" / "providers" / f"{name}.json").write_bytes(document)
+                index_path = root / "v1" / "catalog.json"
+                index = json.loads(index_path.read_text())
+                position = len(index["providers"])
+                index["providers"].append(
+                    {"name": name, "path": f"providers/{name}.json", "sha256": hashlib.sha256(document).hexdigest()}
+                )
+                index_path.write_text(json.dumps(index))
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    status = validate.main(root)
+                lines = output.getvalue().splitlines()
+                self.assertEqual(status, 1, lines)
+                self.assertEqual(
+                    [line for line in lines if line.startswith("error: ")],
+                    [
+                        f"error: v1/catalog.json providers[{position}]: provider {name!r} is removed; the directory does not list it again",
+                        f"error: v1/providers/{name}.json: provider {name!r} is removed; its document does not return to v1/providers",
+                    ],
                 )
 
 

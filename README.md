@@ -107,11 +107,17 @@ the `providers` block.
   key or a new value of `behavior`, stays in the current version.
 - The directory has its own `schema_version` and a `revision`. Every published
   change raises the revision. The revision never goes down.
-- A provider name is permanent. Retired names are never reused for a different
-  provider.
+- A provider name is permanent. A retired or removed name is never reused for
+  a different provider.
 - To retire a provider, remove its entry from the directory and keep its
   document in `v1/providers/`. Configurations that already use the provider
   keep working.
+- A provider can also be removed: its entry leaves the directory and its
+  document leaves `v1/providers/`. `scripts/validate.py` refuses a removed
+  provider that comes back, in the directory or in `v1/providers/`.
+  `umans`, `copilot`, `openrouter`, and `neuralwatt` are removed. Each listed
+  its own models at run time (`model_source.type: upstream`) rather than
+  declaring them in its document.
 - `sha256` in the directory is the digest of the document bytes as published.
   When a new revision reaches an installation, Polytoken downloads each
   document whose digest changed and keeps the others. This repository's
@@ -147,11 +153,11 @@ python3 scripts/validate.py
 
 `validate.py` checks every document against its schema and against the rules a
 schema cannot express: directory digests and paths, unique selector names,
-effort ladders, request-option aliases, and endpoint addresses. A schema error
-names the field inside the document. A key it does not know is a notice, never
-a failure. `scripts/test_validate.py` holds the tests for the rules beyond the
-schema. The same commands run in CI on every pull request and on every push
-to `main`.
+effort ladders, request-option aliases, endpoint addresses, and removed
+providers. A schema error names the field inside the document. A key it does
+not know is a notice, never a failure. `scripts/test_validate.py` holds the
+tests for the rules beyond the schema. The same commands run in CI on every
+pull request and on every push to `main`.
 
 To change the data:
 
