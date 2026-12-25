@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 4,
+  "revision": 5,
   "providers": [
     {
       "name": "anthropic",
@@ -45,7 +45,7 @@
     {
       "name": "google-ai",
       "path": "providers/google-ai.json",
-      "sha256": "5e397d33622e512ba5f593056ab109f5fb88bf5e4d19a9b02da90dc820196685"
+      "sha256": "0f80930d1d6e3556c6a66ac053d8449ffbb597d69a7f1f25fe982393c153a37b"
     },
     {
       "name": "kimicode",

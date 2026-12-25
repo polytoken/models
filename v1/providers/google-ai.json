@@ -14,6 +14,102 @@
     "type": "curated",
     "models": [
       {
+        "id": "gemini-helium",
+        "class": "full",
+        "variant": "gemini",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "gemini_helium",
+          "display_name": "Gemini Helium",
+          "levels": [
+            "minimal",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 65536,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "gemini-4-hydrogen",
+        "class": "full",
+        "variant": "gemini",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "gemini_4_hydrogen",
+          "display_name": "Gemini 4 Hydrogen",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 65536,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "gemini-4-neon",
+        "class": "full",
+        "variant": "gemini",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "gemini_4_neon",
+          "display_name": "Gemini 4 Neon",
+          "levels": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default_level": "high",
+          "can_disable": false
+        },
+        "max_tokens": 65536,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
+        "id": "gemini-4-carbon",
+        "class": "full",
+        "variant": "gemini",
+        "reasoning": {
+          "type": "effort",
+          "effort_set": "gemini_4_carbon",
+          "display_name": "Gemini 4 Carbon",
+          "levels": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default_level": "medium",
+          "can_disable": false
+        },
+        "max_tokens": 65536,
+        "context_window": 1048576,
+        "supports_vision": true,
+        "forced_tool_choice_supported": true,
+        "max_tool_batch_size": 8,
+        "compaction_strategy": "local"
+      },
+      {
         "id": "gemini-4-argon",
         "class": "full",
         "variant": "gemini",
