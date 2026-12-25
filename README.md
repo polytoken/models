@@ -6,6 +6,10 @@ Adding a model, a provider, or a correction here changes what Polytoken offers
 without a new Polytoken release: an installation checks this directory again
 72 hours after its last check.
 
+**Contributing?** [Submit a provider or add models](CONTRIBUTING.md) walks
+through a complete example, from checking API compatibility to testing the
+provider locally and opening a pull request.
+
 ## Layout
 
 | Path | Contents |
