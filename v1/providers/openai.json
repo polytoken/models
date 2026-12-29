@@ -502,6 +502,7 @@
         "max_tokens": 128000,
         "context_window": 1050000,
         "supports_vision": true,
+        "supports_audio_input": true,
         "forced_tool_choice_supported": true,
         "max_tool_batch_size": 8,
         "request_options": [

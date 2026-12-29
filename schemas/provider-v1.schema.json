@@ -298,6 +298,10 @@
           "description": "Whether the model accepts images.",
           "type": "boolean"
         },
+        "supports_audio_input": {
+          "description": "Whether the model hears audio in prompts. Honored only for a provider whose request dialect carries audio; a Polytoken version that does not know this key ignores it.",
+          "type": "boolean"
+        },
         "forced_tool_choice_supported": {
           "description": "Whether the model accepts a request that requires one named tool.",
           "type": "boolean"

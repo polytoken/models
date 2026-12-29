@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 5,
+  "revision": 6,
   "providers": [
     {
       "name": "anthropic",
@@ -15,12 +15,12 @@
     {
       "name": "openai",
       "path": "providers/openai.json",
-      "sha256": "6dbcd29890f5b4a3f334fa71abd9ee32cfbba6c4d86a509a1c3ed2aa2fea5b42"
+      "sha256": "986c7b5760c543375903de1e215f1fd2ed9c6a2bab3ad2b8335627bcb32e1bf1"
     },
     {
       "name": "codex",
       "path": "providers/codex.json",
-      "sha256": "de5c4c5fa20d7cdb68f105c1b28c16b09e8c96ecc9c9abe025366a666c9ba88a"
+      "sha256": "e956b24d6926aef17e12a294c1615ca4107959bbd0a3d2dd8219b61cfe0176ec"
     },
     {
       "name": "xiaomi",
@@ -45,7 +45,7 @@
     {
       "name": "google-ai",
       "path": "providers/google-ai.json",
-      "sha256": "0f80930d1d6e3556c6a66ac053d8449ffbb597d69a7f1f25fe982393c153a37b"
+      "sha256": "17763bccaed65ba1c4b635323dd828de85fd208f4d1023d48a584cee9f37ec23"
     },
     {
       "name": "kimicode",

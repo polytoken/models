@@ -34,14 +34,21 @@ models share one ID, give the model an `alias`: the alias is the name that
 follows the provider in a selector, and two models of one provider never share
 an alias.
 
-Two model settings drive Polytoken's behavior from data. `cache_warming_interval_secs`
+Three model settings drive Polytoken's behavior from data. `cache_warming_interval_secs`
 is how often Polytoken refreshes the model's prompt cache while a session
 waits. Only OpenAI Responses and OpenAI Codex models act on it, the user's
 `daemon.cache_warming` setting still gates every refresh, and a per-model
 configuration override wins. `compaction_strategy: native` lets the provider
 compact the conversation itself. Polytoken acts on it only for a provider that
 speaks the OpenAI Codex Responses dialect; every other provider keeps the
-setting without using it.
+setting without using it. `supports_audio_input: true` says the model hears
+WAV and MP3 clips that a user attaches with a file reference or that a tool
+reads back. Polytoken honors it only for a provider whose request dialect
+carries audio (OpenAI Responses, OpenAI Codex Responses, and Google AI Chat
+Completions); a provider that cannot carry audio rejects the setting when the
+configuration loads, and a Polytoken version that does not know the key
+ignores it. Whether a tool result can carry audio follows from the dialect,
+so the document needs no second key for it.
 
 A model's `behavior` object carries the request details its request dialect
 cannot infer from the model's other settings, so a model that fits the existing
